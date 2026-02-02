@@ -1,0 +1,148 @@
+% =========================
+% Task 3 (condensed; <=3 ToC subsections; MCM-style narrative)
+% =========================
+
+\section{Task 3: Attribution Consistency Between Judges and Fans}
+\label{sec:task3}
+
+\subsection{Season-Level Alignment and Comparable Outcomes}
+Judges provide a season-end \emph{ordinal} placement, whereas fan preference is inferred \emph{weekly} in Task~1. To test whether both mechanisms attribute outcomes to the same observable features, we map both sources to \textbf{season-level} outcomes and then standardize them to a \textbf{common SD scale}.
+
+\subsubsection*{Track A (Judges): placement $\rightarrow$ normal quantile}
+For contestant $i$ in a season with $N_{\text{season}}$ contestants, we convert final placement (1 is best) to a normal score via the Van der Waerden transform\cite{everitt2006}:
+\begin{equation}
+Y_{J,i}=\Phi^{-1}\!\left(1-\frac{\mathrm{placement}_i-0.5}{N_{\text{season}}}\right).
+\label{eq:t3_vdw}
+\end{equation}
+
+\subsubsection*{Track B (Fans): weekly $\hat V$ $\rightarrow$ season aggregate $\rightarrow$ logit}
+Task~1 provides weekly vote-share estimates $\hat V_{i,s,w}$ and corresponding uncertainty intervals $[V^L_{i,s,w},V^U_{i,s,w}]$. To downweight low-certainty weeks, we aggregate by inverse interval-width weights and then apply a logit map\cite{agresti2013}:
+\begin{equation}
+CI_{i,s,w}=V^U_{i,s,w}-V^L_{i,s,w},\qquad
+w_{i,s,w}=\frac{1}{CI_{i,s,w}^{2}},
+\label{eq:t3_weights}
+\end{equation}
+\begin{equation}
+\bar V_{i,s}=\frac{\sum_w w_{i,s,w}\hat V_{i,s,w}}{\sum_w w_{i,s,w}},
+\qquad
+Y_{F,i}=\ln\!\left(\frac{\bar V_{i,s}}{1-\bar V_{i,s}}\right).
+\label{eq:t3_fanpipe}
+\end{equation}
+
+\subsubsection*{Common SD scale}
+We Z-standardize each track \emph{within its own sample} so coefficients are comparable in SD units:
+\begin{equation}
+Y^{*}_{J,i}=\frac{Y_{J,i}-\overline{Y_J}}{\mathrm{sd}(Y_J)},
+\qquad
+Y^{*}_{F,i}=\frac{Y_{F,i}-\overline{Y_F}}{\mathrm{sd}(Y_F)}.
+\label{eq:t3_z}
+\end{equation}
+
+\subsection{Isomorphic Dual-Source Linear Mixed Model (DS-LMM)}
+\label{subsec:t3_model}
+
+With outcomes aligned, we fit the \textbf{same} linear mixed model form to $Y^{*}_{J}$ and $Y^{*}_{F}$ using identical covariates:
+Age (continuous), Industry (categorical), Region (continent-based categories), and Pro-partner category.
+Because partner labels are long-tailed, partners with teamings $\ge 3$ are kept as distinct categories; all others are pooled as \texttt{Partner\_Other}. To absorb season-to-season level shifts, we include a season random intercept.
+
+For either standardized outcome $Y^*\in\{Y^{*}_{J},Y^{*}_{F}\}$:
+\begin{equation}
+Y^*_{i}=\beta_{0}
++\beta_{Age}Age_i
++\mathbf{\beta}_{Ind}\mathbf{X}_{Ind,i}
++\mathbf{\beta}_{Reg}\mathbf{X}_{Reg,i}
++\mathbf{\beta}_{Partner}\mathbf{X}_{Partner,i}
++u_{Season(i)}+\epsilon_i,
+\label{eq:t3_lmm}
+\end{equation}
+where $u_{Season}\sim\mathcal{N}(0,\sigma^2_{Season})$ and $\epsilon_i\sim\mathcal{N}(0,\sigma^2)$; estimation is via REML. This ``isomorphic'' specification makes the two coefficient vectors directly comparable.
+
+\subsection{Consistency Diagnostics, Sensitivity Stress Tests, and Results}
+\label{subsec:t3_results}
+
+\subsubsection*{Coefficient-level divergence test}
+For each matched coefficient $k$, we quantify judge--fan divergence using a Wald-type difference statistic:
+\begin{equation}
+Z_{diff,k}=\frac{\hat{\beta}_{k}^{J}-\hat{\beta}_{k}^{F}}{\sqrt{SE(\hat{\beta}_{k}^{J})^2+SE(\hat{\beta}_{k}^{F})^2}},
+\qquad \text{flag if } |Z_{diff,k}|>1.96.
+\label{eq:t3_wald}
+\end{equation}
+
+\subsubsection*{Main finding: no systematic split on observable features}
+Across 68 matched terms (including the intercept), \textbf{none} satisfies $|Z_{diff}|>1.96$.
+Across the 67 non-intercept coefficients,
+\[
+\mathrm{Corr}(\beta^{J},\beta^{F})\approx 0.900,
+\]
+and estimates cluster near the $y=x$ line (Figure~\ref{fig:t3_scatter}). This supports attribution homogeneity between judges and fans on the observed feature set.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/task3/figure2_coefficient_scatter.pdf}
+  \caption{Judge--fan coefficient agreement under DS-LMM. Pearson correlation $\approx 0.900$; reference line: $y=x$.}
+  \label{fig:t3_scatter}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Age effect: nearly identical sensitivity}
+Age is strongly negative on both tracks:
+\begin{itemize}
+  \item Judges: $\beta^{J}_{Age}=-0.027549$, $SE=0.004018$ ($p<0.001$);
+  \item Fans: $\beta^{F}_{Age}=-0.024385$, $SE=0.004289$ ($p<0.001$);
+  \item Difference: $Z_{diff}=-0.538$ ($p=0.590$).
+\end{itemize}
+Conditioning on industry/region/partner and season shifts, one additional year corresponds to an approximately $0.02$--$0.03$ SD decrease under \emph{both} mechanisms.
+
+\subsubsection*{Representative terms (examples)}
+\begin{longtable}{lrrrrrr}
+\caption{Representative DS-LMM attributions and judge--fan heterogeneity tests (examples).} \\
+\toprule
+Variable & $\beta^{J}$ & $SE^{J}$ & $\beta^{F}$ & $SE^{F}$ & $Z_{diff}$ & $p_{diff}$\\
+\midrule
+\endfirsthead
+
+\toprule
+Variable & $\beta^{J}$ & $SE^{J}$ & $\beta^{F}$ & $SE^{F}$ & $Z_{diff}$ & $p_{diff}$\\
+\midrule
+\endhead
+
+\midrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Age & $-0.027549^{***}$ & 0.004018 & $-0.024385^{***}$ & 0.004289 & $-0.538$ & 0.590\\
+Industry: Model & $-0.862811^{***}$ & 0.249971 & $-0.927119^{***}$ & 0.273640 & $0.174$ & 0.862\\
+Region: Oceania & $1.740713$ & 1.343630 & $3.084425^{*}$ & 1.536053 & $-0.658$ & 0.510\\
+Partner: TopPro\_1 & $0.869301^{*}$ & 0.362993 & $0.808919^{\cdot}$ & 0.419745 & $0.109$ & 0.913\\
+
+\end{longtable}
+\FloatBarrier
+
+\subsubsection*{Fan-pipeline stress tests}
+To ensure the conclusion is not an artifact of Track~B construction, we (i) raise the ``experienced partner'' threshold from $\ge 3$ to $\ge 5$; and (ii) re-run the fan pipeline using CI lower/upper bounds. Core signals (notably age) retain direction and magnitude; coefficient drift is small (Table~\ref{tab:t3_robust}).
+
+\begin{table}[H]
+\centering
+\caption{Stability of key fan-side coefficients under stress tests (examples).}
+\label{tab:t3_robust}
+\begin{tabular}{lrrrr}
+\toprule
+Variable & Main & Threshold=5 & Lower Bound & Upper Bound\\
+\midrule
+Age & $-0.024385^{***}$ & $-0.024237^{***}$ & $-0.018320^{***}$ & $-0.026262^{***}$\\
+Region: Europe & $1.369432$ & $1.360082$ & $1.157134$ & $1.415580$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, tightening the experienced-partner threshold changes the fan-side Age coefficient by only about $0.61\%$ (from $-0.024385$ to $-0.024237$), while preserving its negative direction across CI-bound re-runs.
+
+\FloatBarrier
+
+\subsubsection*{Data alignment audit and limitations}
+A small number of individuals exhibit ambiguous season-to-week mapping due to metadata issues; we exclude them from DS-LMM estimation and retain an audit log to preserve reproducibility rather than injecting ad-hoc linkage assumptions. The DS-LMM is intentionally comparable and testable: it does not model nonlinearities or interactions (e.g., $Age\times$ elite-partner). Sparse categories inflate uncertainty, and unobserved drivers (media exposure, mobilization capacity) may remain in the error term.
+
+\subsubsection*{Takeaway}
+After season-level alignment and isomorphic dual-source mixed modeling, we detect \textbf{no statistically significant coefficient-level divergence} between judges and fans on the observed features. Hence, downstream differences under alternative vote-combination rules are more plausibly driven by \emph{rule design and accumulated weekly uncertainty} than by systematic feature-driven preference conflict.

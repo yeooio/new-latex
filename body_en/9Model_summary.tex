@@ -1,0 +1,50 @@
+\section{Model Summary}
+\label{sec:model_summary}
+
+This study addresses the challenge of estimating unobserved fan votes in competitions, where the results are determined by a combination of judge and fan votes. We present a systematic, reproducible modeling pipeline, based on \emph{weekly cross-sections}, which ensures consistency by preventing dynamic roll-forward in counterfactual eliminations. All comparisons are anchored to observed performance data, ensuring transparent and reliable outcomes.
+
+The modeling process begins by reconstructing fan preferences using feasible vote-share vectors for each week. These estimates are designed to align with the observed elimination outcomes under the given rules. In addition to point estimates of fan support, we quantify their uncertainty, providing a confidence signal that enhances the interpretability of our results.
+
+Next, we conduct a factual-counterfactual audit by modifying only the aggregation rule within each weekly slice. By aggregating rank changes across seasons, we evaluate the bias inherent in each rule and assess its susceptibility to significant reversals during high-disagreement weeks. This allows for a deeper understanding of the mechanisms underlying the vote combinations.
+
+To ensure attribution consistency, we align fan preferences with judge rankings at the \emph{season} level, enabling a direct comparison of the effects of observable features across both. This step helps separate bias due to voting rules from potential amplification effects, shedding light on unaccounted influences.
+
+Finally, we introduce a robustness-enhancing modification that incorporates vote uncertainty. The candidate rules are evaluated under various plausible voting scenarios, allowing us to make minimal yet impactful adjustments. These include confidence-aware weighting and the implementation of a low-frequency safety valve, which ensures the stability of the results.
+
+\subsection*{Robustness and Sensitivity Analysis}
+
+Sensitivity checks are embedded within each task to assess the model's robustness:
+\begin{itemize}
+    \item \textbf{Task 1:} Perturbs judge inputs by 5\% to ensure robust inversion.
+    \item \textbf{Task 2:} Perturbs fan shares and normalizes within-week to evaluate the stability of the estimates.
+    \item \textbf{Task 3:} Tests the fan preference pipeline under alternative thresholds to explore variations in attribution consistency.
+    \item \textbf{Task 4:} Evaluates the proposed rules across three voting scenarios, incorporating spread penalties and safety triggers to examine their effectiveness under uncertainty.
+\end{itemize}
+
+In conclusion, our model forms a comprehensive, iterative process:
+\textbf{Vote Reconstruction with Uncertainty} $\rightarrow$ \textbf{Mechanism Counterfactual Auditing} $\rightarrow$ \textbf{Attribution Consistency Testing} $\rightarrow$ \textbf{Robust Rule Design}
+This approach ensures both transparency and auditability, paving the way for future improvements in competition design and fairness.
+
+\newpage
+\subsection*{Model Strengths and Weaknesses}
+
+\textbf{Strengths:}
+\begin{itemize}
+    \item \textbf{Black Box Solution:} The GLBI model estimates unobserved fan votes without supervised learning, addressing data opacity.
+    \item \textbf{Flexible Rule Adaptation:} Easily accommodates changes in scoring systems and elimination rules.
+    \item \textbf{Uncertainty Quantification:} Provides not just estimates, but also confidence metrics, enhancing analysis reliability.
+\end{itemize}
+
+\textbf{Weaknesses:}
+\begin{itemize}
+    \item \textbf{Exclusion of Cross-Season Effects:} Ignores the impact of returning contestants' prior popularity.
+    \item \textbf{Closed-Loop Assumption:} Does not account for external factors like injuries or unforeseen events.
+    \item \textbf{Weak Data Scenarios:} Precision decreases in weeks with little elimination data.
+\end{itemize}
+
+\textbf{Task-Specific Weaknesses:}
+\begin{itemize}
+    \item \textbf{Error Propagation:} Task 2 is highly sensitive to Task 1's accuracy in estimating fan votes.
+    \item \textbf{Lack of Dynamic Feedback:} Does not model the influence of fan voting on judges’ decisions.
+    \item \textbf{Simplified Judging Model:} Assumes purely technical judging, overlooking subjective biases.
+\end{itemize}

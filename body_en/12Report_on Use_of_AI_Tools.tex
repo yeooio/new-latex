@@ -1,0 +1,102 @@
+% =========================================================
+% Report on Use of AI Tools (COMAP-required; NOT counted in 25 pages)
+% Place AFTER References/Bibliography
+% =========================================================
+
+\clearpage
+\begingroup
+\pagestyle{empty}
+
+\section*{Report on the Use of AI Tools}
+\addcontentsline{toc}{section}{Report on the Use of AI Tools}
+
+\subsection*{0. Compliance Statement}
+In this modeling contest, we adhered to COMAP's policy regarding the use of AI tools and fully disclosed their usage. AI-assisted content—such as text polishing, code suggestions, translations, and figure-generation—was treated solely as a support tool for productivity. All AI-assisted material was reviewed, revised, and, if necessary, rewritten by team members. The team holds full responsibility for the accuracy, originality, and academic integrity of the final submission.
+
+\subsection*{1. Overview: Scope of Use and Non-Use}
+\textbf{Scope of Use (Allowed Uses):}
+AI tools were employed strictly as auxiliary aids, primarily for the following purposes:
+\begin{itemize}
+  \item (i) Enhancing the English language (polishing) and stylistic refinements, without altering the meaning of models, definitions, or conclusions;
+  \item (ii) Structuring suggestions for writing and organizing paragraphs;
+  \item (iii) Debugging and providing hints for code implementation;
+  \item (iv) Non-creative translation support (Chinese-to-English translation and ensuring terminology consistency);
+  \item (v) Suggestions for plotting and presentation (e.g., layout, labeling, and readability checks).
+\end{itemize}
+
+\textbf{Non-Use Scope (Not Used For):}
+AI tools were \emph{not} used to replace substantive modeling decisions (e.g., model selection, introducing unsupported assumptions, or interpreting results without verification), nor were they used to fabricate data, experiments, or numerical results. AI-suggested citations were not adopted unless independently verified against original sources.
+
+\subsection*{2. List of AI Tools Used}
+\small
+\begin{longtable}{@{}cllp{2.5cm}p{3.5cm}@{}}
+  \toprule
+  No. & Tool                                                              & Provider       & Access & Purpose \\ 
+  \midrule
+  \endhead
+  
+  1   & ChatGPT 5.2                                                       & OpenAI         & 2026-01-31 (Web)    & Language polishing; structure suggestions; coding/debugging hints                                     \\
+  
+  2   & Gemini 3 Pro                                                      & Google         & 2026-01-31 (VS Code) & Plotting and presentation support; coding/debugging hints                                             \\
+  
+  3   & Youdao Translate                                                  & NetEase Youdao & 2026-01-30 (Web/Client) & CN-EN translation; terminology consistency                                                           \\
+  \bottomrule
+\end{longtable}
+\normalsize
+
+\subsection*{3. Human Verification and Traceability}
+All AI-assisted outputs underwent the following verification process:
+\begin{enumerate}
+  \item \textbf{Line-by-line review:} Each team member reviewed the AI-assisted text, ensuring it aligned with data definitions, mathematical derivations, and code outputs.
+  \item \textbf{Model consistency checks:} Statements involving assumptions, notation, or conclusions were verified for consistency with the final models and reported results.
+  \item \textbf{Reproducibility checks:} All computations and plots were reproduced by running our local code; AI suggestions were considered non-authoritative.
+  \item \textbf{Citation validation:} All factual claims and references were cross-checked against original sources to ensure traceability and accuracy; unverified AI-suggested citations were discarded.
+\end{enumerate}
+
+\subsection*{4. Tool-Specific Use Records (Representative)}
+To maintain conciseness, representative records of AI tool usage are provided below. The final adopted versions of AI-assisted text or figures in the main report have undergone full team verification.
+
+\subsubsection*{4.1 Youdao Translate (v11.2.14.0)}
+\textbf{Use:} Translation support and terminology consistency.
+\begin{itemize}
+  \item Translated the full English problem statement for internal reading.
+  \item Translated Chinese draft materials into English and cross-checked terminology consistency.
+\end{itemize}
+\textbf{Note:} For translation tools, we followed COMAP's guidance, documenting tool/version and purpose. No full query log is required when used solely for translation.
+
+\subsubsection*{4.2 Gemini (Gemini 3 Pro; dated 2025-11-18)}
+\textbf{Use:} Plotting/presentation suggestions and debugging hints.
+\paragraph{Representative query.}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, breaklines=true]
+Please read the row for Age from robustness_sensitivity_summary.csv, draw a forest plot
+with fully English labels, and save it as a PDF to the task3\task3 figure directory.
+The plot should display coefficient estimates under four scenarios---Main Model,
+Threshold=5, Lower_Bound, and Upper_Bound---using Main as the baseline.
+Be sure to clearly annotate the 0.61% change rate between Main and Threshold=5,
+and ensure that labels do not overlap, so that the figure visually demonstrates
+that the age-related conclusion is not sensitive (i.e., is robust) to the partner-threshold
+setting or to Task 1 measurement error.
+\end{lstlisting}
+\paragraph{Representative output (summary).}
+Gemini suggested a labeled forest plot layout and summarized the extracted coefficients and the (Main vs.\ Threshold=5) relative change (0.61\%). The final plot included in the report was generated and verified by the team using local code, with checks for accurate labeling and non-overlap.
+
+\subsubsection*{4.3 ChatGPT (``ChatGPT 5.2'', dated 2025-12-11)}
+\textbf{Use:} English polishing, structure suggestions, and debugging hints.
+\paragraph{Representative query.}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, breaklines=true]
+The above is the complete content of Task 1. Please read the full narrative and content,
+and then rewrite and optimize it according to the following requirements:
+(1) Restructure the heading hierarchy so that the subheadings shown in the table of
+contents are limited to 2--4 items and no more than 4 levels; within the text,
+keep the internal hierarchy clear by using lower-level headings that do not appear
+in the TOC if needed.
+(2) Optimize according to MCM/ICM standards to make the writing more concise and compressed.
+(3) Rewrite strictly based on the original content and details, without omitting any key model-related content.
+(4) Keep the language in MCM style: strong logic and strong process, but concise;
+written from a modeling narrative perspective rather than a user-manual perspective.
+\end{lstlisting}
+\paragraph{Representative output (summary).}
+ChatGPT returned a condensed MCM-style rewrite plan and produced a rewritten LaTeX draft for Task 1. The team then (i) cross-checked every definition, symbol, and equation reference against the original modeling pipeline; (ii) verified consistency with computed results; and (iii) edited/revised the text to ensure accuracy and consistency before inclusion in the final report.
+
+\subsection*{5. Authorship Responsibility and Boundaries}
+All modeling, computations, experimental results, and final conclusions presented in this paper were independently developed and verified by the team members, who assume full responsibility for their accuracy. AI tools served solely as auxiliary support and do not constitute external validation or endorsement of the results.

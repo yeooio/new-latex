@@ -1,0 +1,422 @@
+contestant_id,celebrity_name
+S1_R0,John O'Hurley
+S1_R1,Kelly Monaco
+S1_R2,Evander Holyfield
+S1_R3,Rachel Hunter
+S1_R4,Joey McIntyre
+S1_R5,Trista Sutter
+S2_R0,Tatum O'Neal
+S2_R1,Tia Carrere
+S2_R2,George Hamilton
+S2_R3,Lisa Rinna
+S2_R4,Stacy Keibler
+S2_R5,Jerry Rice
+S2_R6,Giselle Fernandez
+S2_R7,Master P
+S2_R8,Drew Lachey
+S2_R9,Kenny Mayne
+S3_R0,Harry Hamlin
+S3_R1,Vivica A. Fox
+S3_R2,Monique Coleman
+S3_R3,Joey Lawrence
+S3_R4,Mario Lopez
+S3_R5,Emmitt Smith
+S3_R6,Shanna Moakler
+S3_R7,Willa Ford
+S3_R8,Sara Evans
+S3_R9,Jerry Springer
+S3_R10,Tucker Carlson
+S4_R0,John Ratzenberger
+S4_R1,Ian Ziering
+S4_R2,Clyde Drexler
+S4_R3,Laila Ali
+S4_R4,Apolo Anton Ohno
+S4_R5,Shandi Finnessey
+S4_R6,Paulina Porizkova
+S4_R7,Heather Mills
+S4_R8,Billy Ray Cyrus
+S4_R9,Joey Fatone
+S4_R10,Leeza Gibbons
+S5_R0,Cameron Mathison
+S5_R1,Jane Seymour
+S5_R2,Sabrina Bryan
+S5_R3,Jennie Garth
+S5_R4,Floyd Mayweather Jr. 
+S5_R5,Josie Maran
+S5_R6,Albert Reed
+S5_R7,Helio Castroneves
+S5_R8,Mel B
+S5_R9,Wayne Newton
+S5_R10,Marie Osmond
+S5_R11,Mark Cuban
+S6_R0,Cristian de la Fuente
+S6_R1,Steve Guttenberg
+S6_R2,Priscilla Presley
+S6_R3,Marlee Matlin
+S6_R4,Shannon Elizabeth
+S6_R5,Marissa Jaret Winokur
+S6_R6,Jason Taylor
+S6_R7,Kristi Yamaguchi
+S6_R8,Monica Seles
+S6_R9,Penn Jillette
+S6_R10,Adam Carolla
+S6_R11,Mario
+S7_R0,Ted McGinley
+S7_R1,Cloris Leachman
+S7_R2,Susan Lucci
+S7_R3,Cody Linley
+S7_R4,Misty May-Treanor
+S7_R5,Maurice Greene
+S7_R6,Warren Sapp
+S7_R7,Jeffrey Ross
+S7_R8,Toni Braxton
+S7_R9,Lance Bass
+S7_R10,Kim Kardashian
+S7_R11,Rocco DiSpirito
+S7_R12,Brooke Burke
+S8_R0,Gilles Marini
+S8_R1,Denise Richards
+S8_R2,David Alan Grier
+S8_R3,Lawrence Taylor
+S8_R4,Ty Murray
+S8_R5,Shawn Johnson
+S8_R6,Steve Wozniak
+S8_R7,Belinda Carlisle
+S8_R8,Chuck Wicks
+S8_R9,Lil' Kim
+S8_R10,Steve-O
+S8_R11,Holly Madison
+S8_R12,Melissa Rycroft
+S9_R0,Ashley Hamiliton
+S9_R1,Debi Mazar
+S9_R2,Melissa Joan Hart
+S9_R3,Mark Dacascos
+S9_R4,Chuck Liddell
+S9_R5,Natalie Coughlin
+S9_R6,Louie Vito
+S9_R7,Michael Irvin
+S9_R8,Joanna Krupa
+S9_R9,Kathy Ireland
+S9_R10,Tom DeLay
+S9_R11,Macy Gray
+S9_R12,Aaron Carter
+S9_R13,Mya
+S9_R14,Donny Osmond
+S9_R15,Kelly Osbourne
+S10_R0,Aiden Turner
+S10_R1,Shannen Doherty
+S10_R2,Niecy Nash
+S10_R3,Buzz Aldrin
+S10_R4,Chad Ochocinco
+S10_R5,Evan Lysacek
+S10_R6,Pamela Anderson
+S10_R7,Nicole Scherzinger
+S10_R8,Erin Andrews
+S10_R9,Kate Gosselin
+S10_R10,Jake Pavelka
+S11_R0,David Hasselhoff
+S11_R1,Florence Henderson
+S11_R2,Kyle Massey
+S11_R3,Jennifer Grey
+S11_R4,Rick Fox
+S11_R5,Kurt Warner
+S11_R6,Margaret Cho
+S11_R7,Michael Bolton
+S11_R8,Brandy
+S11_R9,The Situation
+S11_R10,Audrina Patridge
+S11_R11,Bristol Palin
+S12_R0,Ralph Macchio
+S12_R1,Chelsea Kane
+S12_R2,Kirstie Alley
+S12_R3,Hines Ward
+S12_R4,Sugar Ray Leonard
+S12_R5,Chris Jericho
+S12_R6,Petra Nemcova
+S12_R7,Mike Catherwood
+S12_R8,Romeo
+S12_R9,Wendy Williams
+S12_R10,Kendra Wilkinson
+S13_R0,Elisabetta Canalis
+S13_R1,David Arquette
+S13_R2,Ricki Lake
+S13_R3,J.R. Martinez
+S13_R4,Metta World Peace (Ron)
+S13_R5,Hope Solo
+S13_R6,Chynna Phillips
+S13_R7,Kristin Cavallari
+S13_R8,Carson Kressley
+S13_R9,Chaz Bono
+S13_R10,Nancy Grace
+S13_R11,Rob Kardashian
+S14_R0,William Levy
+S14_R1,Jack Wagner
+S14_R2,Sherri Sheperd
+S14_R3,Jaleel White
+S14_R4,Roshon Fegan
+S14_R5,Melissa Gilbert
+S14_R6,Martina Navratilova
+S14_R7,Donald Driver
+S14_R8,Gavin DeGraw
+S14_R9,Gladys Knight
+S14_R10,Katherine Jenkins
+S14_R11,Maria Menounos
+S15_R0,Gilles Marini
+S15_R1,Sabrina Bryan
+S15_R2,Kirstie Alley
+S15_R3,Kelly Monaco
+S15_R4,Apolo Anton Ohno
+S15_R5,Emmitt Smith
+S15_R6,Shawn Johnson
+S15_R7,Pamela Anderson
+S15_R8,Helio Castroneves
+S15_R9,Joey Fatone
+S15_R10,Drew Lachey
+S15_R11,Bristol Palin
+S15_R12,Melissa Rycroft
+S16_R0,Ingo Rademacher
+S16_R1,Zendaya
+S16_R2,Dorothy Hamill
+S16_R3,Victor Ortiz
+S16_R4,Alexandra Raisman
+S16_R5,Jacoby Jones
+S16_R6,D. L. Hughley
+S16_R7,Andy Dick
+S16_R8,Wynonna Judd
+S16_R9,Kellie Pickler
+S16_R10,Lisa Vanderpump
+S16_R11,Sean Lowe
+S17_R0,Valerie Harper
+S17_R1,Brant Daugherty
+S17_R2,Elizabeth Berkley Lauren
+S17_R3,Leah Remini
+S17_R4,Corbin Bleu
+S17_R5,Amber Riley
+S17_R6,Keyshawn Johnson
+S17_R7,Bill Engvall
+S17_R8,Christina Milian
+S17_R9,"Nicole ""Snooki"" Polizzi"
+S17_R10,Jack Osbourne
+S17_R11,Bill Nye
+S18_R0,Billy Dee Williams
+S18_R1,Danica McKellar
+S18_R2,James Maslow
+S18_R3,Candace Cameron Bure
+S18_R4,Sean Avery
+S18_R5,Diana Nyad
+S18_R6,Charlie White
+S18_R7,Amy Purdy
+S18_R8,Meryl Davis
+S18_R9,Drew Carey
+S18_R10,Cody Simpson
+S18_R11,NeNe Leakes
+S19_R0,Antonio Sabato Jr.
+S19_R1,Jonathan Bennett
+S19_R2,Lea Thompson
+S19_R3,Janel Parrish
+S19_R4,Alfonso Ribeiro
+S19_R5,Lolo Jones
+S19_R6,Randy Couture
+S19_R7,Tommy Chong
+S19_R8,Betsey Johnson
+S19_R9,Michael Waltrip
+S19_R10,Tavis Smiley
+S19_R11,Bethany Mota
+S19_R12,Sadie Robertson
+S20_R0,Suzanne Somers
+S20_R1,Willow Shields
+S20_R2,Riker Lynch
+S20_R3,Rumer Willis
+S20_R4,Nastia Liukin
+S20_R5,Michael Sam
+S20_R6,Robert Herjavec
+S20_R7,Charlotte McKinney
+S20_R8,Noah Galloway
+S20_R9,Redfoo
+S20_R10,Patti LaBelle
+S20_R11,Chris Soules
+S21_R0,Gary Busey
+S21_R1,Alexa PenaVega
+S21_R2,Carlos PenaVega
+S21_R3,Victor Espinoza
+S21_R4,Alek Skarlatos
+S21_R5,Chaka Khan
+S21_R6,Andy Grammer
+S21_R7,Tamar Braxton
+S21_R8,Nick Carter
+S21_R9,Hayes Grier
+S21_R10,Bindi Irwin
+S21_R11,Kim Zolciak-Biermann
+S21_R12,Paula Deen
+S22_R0,Mischa Barton
+S22_R1,Kim Fields
+S22_R2,Jodie Sweetin
+S22_R3,Doug Flutie
+S22_R4,Von Miller
+S22_R5,Antonio Brown
+S22_R6,Paige VanZant
+S22_R7,Geraldo Rivera
+S22_R8,Nyle DiMarco
+S22_R9,Ginger Zee
+S22_R10,Wanya Morris
+S22_R11,Marla Maples
+S23_R0,Jake T. Austin
+S23_R1,Maureen McCormick
+S23_R2,Marilu Henner
+S23_R3,Ryan Lochte
+S23_R4,Calvin Johnson Jr.
+S23_R5,Laurie Hernandez
+S23_R6,Amber Rose
+S23_R7,Rick Perry
+S23_R8,James Hinchcliffe
+S23_R9,Babyface
+S23_R10,Vanilla Ice
+S23_R11,Jana Kramer
+S23_R12,Terra Jole
+S24_R0,Charo
+S24_R1,Mr. T
+S24_R2,Heather Morris
+S24_R3,Nancy Kerrigan
+S24_R4,Bonner Bolton
+S24_R5,Simone Biles
+S24_R6,David Ross
+S24_R7,Rashad Jennings
+S24_R8,Chris Kattan
+S24_R9,Erika Jayne
+S24_R10,Normani
+S24_R11,Nick Viall
+S25_R0,Sasha Pieterse
+S25_R1,Frankie Muniz
+S25_R2,Jordan Fisher
+S25_R3,Derek Fisher
+S25_R4,Nikki Bella
+S25_R5,Terrell Owens
+S25_R6,Victoria Arlen
+S25_R7,Barbara Corcoran
+S25_R8,Lindsey Stirling
+S25_R9,Debbie Gibson
+S25_R10,Nick Lachey
+S25_R11,Drew Scott
+S25_R12,Vanessa Lachey
+S26_R0,Jamie Anderson
+S26_R1,Johnny Damon
+S26_R2,Kareem Abdul-Jabbar
+S26_R3,Arike Ogunbowale
+S26_R4,Jennie Finch Daigle
+S26_R5,Chris Mazdzer
+S26_R6,Mirai Nagasu
+S26_R7,Tonya Harding
+S26_R8,Josh Norman
+S26_R9,Adam Rippon
+S27_R0,Juan Pablo Di Pace
+S27_R1,Evanna Lynch
+S27_R2,Nancy McKeon
+S27_R3,John Schneider
+S27_R4,Milo Manheim
+S27_R5,Danelle Umstead
+S27_R6,Mary Lou Retton
+S27_R7,DeMarcus Ware
+S27_R8,Nikki Glaser
+S27_R9,Bobby Bones
+S27_R10,Tinashe
+S27_R11,Alexis Ren
+S27_R12,Joe Amabile
+S28_R0,Kate Flannery
+S28_R1,James Van Der Beek
+S28_R2,Kel Mitchell
+S28_R3,Ray Lewis
+S28_R4,Lamar Odom
+S28_R5,Sailor Brinkley-Cook
+S28_R6,Sean Spicer
+S28_R7,Mary Wilson
+S28_R8,Lauren Alaina
+S28_R9,Ally Brooke
+S28_R10,Karamo Brown
+S28_R11,Hannah Brown
+S29_R0,Anne Heche
+S29_R1,Jesse Metcalfe
+S29_R2,Chrishell Stause
+S29_R3,Skai Jackson
+S29_R4,Justina Machado
+S29_R5,Charles Oakley
+S29_R6,Veron Davis
+S29_R7,Johnny Weir
+S29_R8,Nev Schulman
+S29_R9,AJ McLean
+S29_R10,Nelly
+S29_R11,Kaitlyn Bristowe
+S29_R12,Carole Baskin
+S29_R13,Monica Aldama
+S29_R14,Jeannie Mai
+S30_R0,Martin Kove
+S30_R1,Brian Austin Green
+S30_R2,Melora Hardin
+S30_R3,Matt James
+S30_R4,"Mike ""The Miz"" Mizanin"
+S30_R5,Suni Lee
+S30_R6,Iman Shumpert
+S30_R7,Cody Rigsby
+S30_R8,Melanie C
+S30_R9,Jimmie Allen
+S30_R10,Olivia Jade
+S30_R11,JoJo Siwa
+S30_R12,Christine Chiu
+S30_R13,Kenya Moore
+S30_R14,Amanda Kloots
+S31_R0,Jason Lewis
+S31_R1,Cheryl Ladd
+S31_R2,Selma Blair
+S31_R3,Joseph Baena
+S31_R4,Trevor Donovan
+S31_R5,Daniel Durant
+S31_R6,Wayne Brady
+S31_R7,Sam Champion
+S31_R8,Jessie James Decker
+S31_R9,Jordin Sparks
+S31_R10,Heidi D'Amelio
+S31_R11,Charli D'Amelio
+S31_R12,Teresa Giudice
+S31_R13,Vinny Guadagnino
+S31_R14,Shangela
+S31_R15,Gabby Windey
+S32_R0,Jamie Lynn Spears
+S32_R1,Mira Sorvino
+S32_R2,Barry Williams
+S32_R3,Alyson Hannigan
+S32_R4,Xochitl Gomez
+S32_R5,Adrian Peterson
+S32_R6,Matt Walsh
+S32_R7,Tyson Beckford
+S32_R8,Jason Mraz
+S32_R9,Lele Pons
+S32_R10,Harry Jowsey
+S32_R11,Mauricio Umansky
+S32_R12,Charity Lawson
+S32_R13,Ariana Madix
+S33_R0,Tori Spelling
+S33_R1,Eric Roberts
+S33_R2,Reginald VelJohnson
+S33_R3,Chandler Kinney
+S33_R4,Dwight Howard 
+S33_R5,Danny Amendola
+S33_R6,Stephen Nedoroscik
+S33_R7,Ilona Maher
+S33_R8,Anna Delvey
+S33_R9,Brooks Nader
+S33_R10,Phaedra Parks
+S33_R11,Jenn Tran
+S33_R12,Joey Graziadei
+S34_R0,Corey Feldman
+S34_R1,Danielle Fishel
+S34_R2,Elaine Hendrix
+S34_R3,Baron Davis
+S34_R4,Jordan Chiles
+S34_R5,Andy Richter
+S34_R6,Robert Irwin
+S34_R7,Hilaria Baldwin
+S34_R8,Lauren Jauregui
+S34_R9,Scott Hoying
+S34_R10,Alix Earle
+S34_R11,Jen Affleck
+S34_R12,Whitney Leavitt
+S34_R13,Dylan Efron

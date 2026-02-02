@@ -1,0 +1,133 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MCM/ICM LaTeX Template %%
+%% 2026 MCM/ICM           %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{left=1in,right=0.75in,top=1in,bottom=1in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Replace ABCDEF in the next line with your chosen problem
+% and replace 1111111 with your Team Control Number
+\newcommand{\Problem}{C}
+\newcommand{\Team}{2610664}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \usepackage{CJK}
+
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{lastpage}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{listings}
+
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxmath} % must come after amsXXX
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[pdftex]{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\lhead{Team \Team}
+\rhead{}
+\cfoot{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}
+
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\lhead{Team \# \Team}
+	%\rhead{Page \thepage~of \pageref{LastPage}}
+	\rhead{Page \thepage~of 25}
+	\cfoot{}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% \begin{CJK}{UTF8}{gbsn}
+
+\graphicspath{{.}}  % Place your graphic files in the same directory as your main document
+\DeclareGraphicsExtensions{.pdf, .jpg, .tif, .png}
+\thispagestyle{empty}
+\vspace*{-16ex}
+\centerline{\begin{tabular}{*3{c}}
+	\parbox[t]{0.3\linewidth}{\begin{center}\textbf{Problem Chosen}\\ \Large \textcolor{red}{\Problem}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{2026\\ MCM/ICM\\ Summary Sheet}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{Team Control Number}\\ \Large \textcolor{red}{\Team}\end{center}}	\\
+	\hline
+\end{tabular}}
+%%%%%%%%%%% Begin Summary %%%%%%%%%%%
+\begin{center}
+	\LARGE {Dancing Votes Unveiled: A Mathematical Audit of Fan Preference and Rule-Driven Outcomes in DWTS}\\
+	\vspace{0.4cm}
+	\normalsize\textbf{Summary}
+\end{center}
+
+DWTS outcomes depend on an unobserved component (weekly fan votes) combined with observed judges’ scores under season-specific rules. We develop a reproducible, audit-oriented pipeline that treats each season--week as an independent \emph{weekly cross section}, enabling counterfactual comparisons without forecasting unobserved future performances.
+
+\textbf{Task 1 (Infer fan votes with uncertainty).}
+We propose \emph{Generalized Logic Boundary Inversion (GLBI)}: for each week we sample vote-share vectors on the simplex (Dirichlet), fuse them with judges under the season rule (percentage fusion vs.\ rank/Borda fusion), and keep only samples that reproduce the observed elimination logic. The feasible set yields posterior means $\hat V_{i,s,w}$ and uncertainty intervals $[V^L,V^U]$. Across Seasons 1--34, we obtain 261 valid weekly slices and 2251 contestant--week vote records. The feasibility ratio $K_{s,w}$ (mean 0.216; median 0.202) is low in only a small fraction of weeks (6.90\% below 0.05), and interval width provides an identifiability score used in later tasks.
+
+\textbf{Task 2 (Audit aggregation rules).}
+Holding each weekly slice fixed, we recompute rankings under percentage fusion and rank fusion and quantify judge/fan alignment by Spearman correlation. At $\alpha=0.5$, percentage fusion aligns more with judges (median seasonal $\overline{\rho}_{judge}\approx 0.677$) but is unstable for fans (median $\overline{\rho}_{fan}\approx -0.002$); rank fusion improves fan alignment (median $\overline{\rho}_{fan}\approx 0.375$) with moderate judge alignment (median $\overline{\rho}_{judge}\approx 0.548$). Mechanism choice is most outcome-critical in high-disagreement weeks (winner flips in 20.7\%). A Pareto search suggests \textbf{percentage fusion with $\alpha\approx 0.40$} and \textbf{Bottom-2 disabled by default}.
+
+\textbf{Task 3 (Attribution consistency).}
+We align outcomes to season level (normal-quantile transform for judges’ placement; weighted logit aggregation for fans) and fit parallel mixed models on Age, Industry, Region, and Pro partner. Coefficients are highly concordant (correlation $\approx 0.900$) with no significant judge--fan coefficient divergences, indicating similar feature attribution; remaining “controversies” are primarily mechanism- and uncertainty-driven.
+
+\textbf{Task 4 (Robust rule under vote uncertainty).}
+Using vote intervals, we evaluate point/lower/upper vote scenarios and optimize robustness with minimal intervention. The knee-point rule is
+\[
+(\alpha_0,\gamma,I)=(0.35,\,0.05,\,1),
+\]
+with mild adaptive $\alpha_{s,w}\in[0.35,0.40]$ (mean 0.3796) and a rare safety-valve intervention rate of 0.38\% (1/261).
+
+\textbf{Recommendation.}
+Use percentage-style fusion with judge weight near \textbf{40\%} and reserve any intervention for \emph{rare, trigger-based} cases to balance credibility, audience influence, and robustness.
+
+
+\vspace{0.4cm}
+\noindent \textbf{Keywords:}Dancing with the Stars; Fan-vote inversion; GLBI; Counterfactual auditing; DS-LMM; Pareto optimization (NSGA-II)
+%%%%%%%%%%% End Summary %%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\pagestyle{plain}
+% Uncomment the next line to generate a Table of Contents
+%\tableofcontents
+\newpage
+\setcounter{page}{1}
+\rhead{Page \thepage\ of 25}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%目录
+\tableofcontents
+\newpage
+
+%正文
+\input{body_en/1Introduction.tex}
+
+\input{body_en/2Preparation_for_Modeling.tex}
+\input{body_en/5task1.tex}
+\input{body_en/6task2.tex}
+\input{body_en/7task3.tex}
+\input{body_en/8task4.tex}
+\input{body_en/9Model_summary.tex}
+\input{body_en/10References.tex}
+\input{body_en/12Report_on Use_of_AI_Tools.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \end{CJK}
+
+\end{document}
+\end

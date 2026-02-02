@@ -1,0 +1,115 @@
+\section{Preparation for Modeling}
+
+This section consolidates model assumptions, notation conventions, and data preprocessing into a single preparatory chapter. Together, they establish a reproducible, identifiable, and analytically unified foundation for subsequent modeling and counterfactual analysis.
+
+We comply with the COMAP contest AI policy for tool use and disclosure\cite{comapAI2025}.
+
+\subsection{Model Assumptions}
+
+To ensure identifiability of the vote inversion, logical validity of counterfactual comparisons, and consistency across seasons, we impose the following core assumptions:
+
+\noindent\textbf{1. Independence Assumption:} Each contestant's performance in a season is treated as a statistically independent event, ignoring any cross-season popularity accumulation from returning appearances.
+
+
+\noindent\textbf{2. Closed-Loop Deterministic Assumption:} Elimination results are determined solely by the mathematical aggregation of judge scores and fan votes, excluding the influence of external factors such as medical withdrawals.
+
+
+\noindent\textbf{3. Behavioral Invariance Assumption:} It is assumed that changing the aggregation rules counterfactually does not retroactively alter historical contestant performances or fan voting preferences.
+
+
+\noindent\textbf{4. Temporal Isolation Assumption:} Each competition week is modeled as an independent static cross-section, meaning counterfactual outcome changes in one week do not propagate to affect future weeks.
+
+% =================================================
+\subsection{Notations}
+
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+
+\begin{longtable}{@{}p{0.30\textwidth}p{0.70\textwidth}@{}}
+\caption{Core notations used throughout Tasks 1--4.}
+\label{tab:core_notations} \\
+\toprule
+Symbol & Description \\ 
+\midrule
+\endfirsthead
+
+\toprule
+Symbol & Description \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r}{\footnotesize Continued on next page.} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+$s,w,i$ & Indices for season, week, and contestant respectively. \\
+
+$\mathcal{A}_{s,w}, N_{s,w}$ & The set of active contestants and its cardinality in week $(s,w)$. \\
+
+$S_{J,i,s,w}, \hat{V}_{i,s,w}$ & Normalized judge share and its GLBI-estimated fan-vote share. \\
+
+$[V^L, V^U]$ & Quantile-based uncertainty intervals for the estimated fan votes. \\
+
+$\Omega_{s,w}, K_{s,w}$ & Feasible vote sample set and its corresponding consistency ratio (logic filter). \\
+
+$\alpha, \mathrm{Score}^{(q)}_{i,s,w}$ & Judge weight and fused score under scenario $q \in \{\text{Point}, \text{Lower}, \text{Upper}\}$. \\
+
+$R^J, R^V, R^F$ & Ranks induced by judges, fans, and the final aggregation rule respectively. \\
+
+\end{longtable}
+
+% =================================================
+\subsection{Data Preprocessing}
+
+\subsection*{Constructing a Unified Contestant Index}
+
+To track contestants across seasons and weeks while ensuring full reproducibility, each contestant is assigned a unique identifier stored as \texttt{contestant\_id}:
+\[
+    S\{\text{season}\}\_R\{\text{row}\}.
+\]
+Here, \texttt{season} corresponds to the \texttt{season} column in the raw dataset, and \texttt{row} denotes the contestant’s row index within that season’s original table (0-based). This identifier serves as the primary key throughout the paper. Different identifiers may still correspond to the same individual due to stage-name changes or returning appearances; cross-season identity linkage is intentionally not modeled.
+
+\subsection*{Structural Missingness and Zero Values}
+
+Both NaN values and zeros arise from the show’s format and recording rules rather than random noise. We therefore apply a unified, non-imputative treatment.
+
+\subsubsection*{NaN Values}
+
+NaNs occur when a judge does not exist in a given week (e.g., a missing fourth judge) or when the show did not air in that week. These entries are treated as structural missingness and are excluded from computations without interpolation or imputation.
+
+\subsubsection*{Zero Values}
+
+Once a contestant is eliminated, all subsequent weekly judge scores are recorded as zero. Accordingly, if a contestant’s total judge score equals zero in week $w$, the contestant is classified as not participating in that week and labeled as eliminated. This classification exactly matches the \texttt{results} field in the raw data.
+
+\subsubsection*{Other Anomalies}
+
+No additional systematic anomalies were found beyond NaNs and post-elimination zeros; no further corrections are applied.
+
+\subsection*{Standardizing Judge Scores}
+
+Historically, the show has combined judges’ scores with fan votes using either rank-based or percent-based schemes. To unify the analytical interface and support counterfactual comparisons, we compute both within-week judge ranks and judge percents for all contestants still in competition.
+
+Let $A_w$ denote the set of active contestants in week $w$, and let $\mathrm{JudgeSum}_{i,w}$ be contestant $i$’s total judge score in that week. We define:
+
+\begin{enumerate}
+    \item \textbf{Within-week judge rank}
+          \[
+              \mathrm{JudgeRank}_{i,w}
+              = \mathrm{rank}\!\left(-\mathrm{JudgeSum}_{i,w}\right),
+              \quad i \in A_w,
+          \]
+          where dense ranking is used and ties receive the same rank.
+
+    \item \textbf{Within-week judge percent}
+          \[
+              \mathrm{JudgePercent}_{i,w}
+              = \frac{\mathrm{JudgeSum}_{i,w}}{\sum_{k \in A_w} \mathrm{JudgeSum}_{k,w}}.
+          \]
+\end{enumerate}
+
+These standardized measures allow reconstruction of both historical aggregation rules under a single preprocessing pipeline and provide consistent inputs for subsequent modeling, mechanism comparison, and robustness analysis.

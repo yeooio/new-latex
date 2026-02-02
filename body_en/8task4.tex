@@ -1,0 +1,176 @@
+% =========================
+% Task 4 (condensed, MCM-style narrative; logic/process preserved)
+% =========================
+
+\section{Task 4: Robust Rule Design Under Vote Uncertainty}
+\label{sec:task4}
+
+\subsection{Weekly-Slice Framework on a Unified Share Scale}
+\label{subsec:t4_framework}
+
+We retain the Task 1--3 backbone---\emph{within-slice normalization $\rightarrow$ fusion $\rightarrow$ weekly audit $\rightarrow$ season-level evaluation}---and introduce two minimal, auditable modifications aimed at uncertainty in audience votes:
+(a) a \emph{mild} adaptive judge weight $\alpha_{s,w}$ driven by weekly confidence $c_{s,w}$, and
+(b) a \emph{rare, trigger-based} safety valve that only reorders the Bottom-2 when an exceptional performer is at immediate risk.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/task4/figure4-0_workflow.pdf}
+    \caption{\textbf{Task 4 pipeline.} Within each weekly slice $(s,w)$: scenario share normalization $\rightarrow$ adaptive fusion $\rightarrow$ (optional) safety valve $\rightarrow$ final ranking. Across seasons: objective evaluation $\rightarrow$ Pareto filtering $\rightarrow$ knee-point recommendation.}
+    \label{fig:t4_workflow}
+\end{figure}
+\FloatBarrier
+
+Fix a season-week slice $(s,w)$ with active set $\mathcal{A}_{s,w}$. We evaluate three audience-vote scenarios
+$q\in\{0,L,U\}$ (point estimate and bounds), and renormalize them into within-slice vote shares:
+\begin{equation}
+    \tilde V^{(q)}_{i,s,w}
+    =\frac{V^{(q)}_{i,s,w}}{\sum_{k\in \mathcal{A}_{s,w}}V^{(q)}_{k,s,w}},
+    \quad i\in \mathcal{A}_{s,w}.
+    \label{eq:fan_share_norm_t4}
+\end{equation}
+Judges are represented on the same simplex via within-week judge shares $S_{J,i,s,w}$ (Task 1 convention). All rule comparisons are conducted on these shares, ensuring comparability across weeks with varying cast sizes.
+
+\subsection{Robust Scoring Rule: Adaptive Fusion with a Bottom-2 Safety Valve}
+\label{subsec:t4_rule}
+
+\subsubsection*{Adaptive fusion (scenario-wise on shares)}
+For each scenario $q$, we compute the fused score
+\begin{equation}
+    \mathrm{Score}^{(q)}_{i,s,w}
+    =\alpha_{s,w}\,S_{J,i,s,w}+\bigl(1-\alpha_{s,w}\bigr)\tilde V^{(q)}_{i,s,w},
+    \quad i\in\mathcal{A}_{s,w},
+    \label{eq:t4_fused_score}
+\end{equation}
+and sort $\mathrm{Score}^{(q)}_{i,s,w}$ (high to low) to obtain a provisional ranking $\bar R^{F,(q)}_{i,s,w}$.
+
+\subsubsection*{Mild deterministic adaptation of $\alpha_{s,w}$}
+We introduce no additional stochastic assumptions. Weekly confidence $c_{s,w}$ is mapped deterministically to $\alpha_{s,w}$ by a clipped linear update parameterized by $(\alpha_0,\gamma)$ (Table~\ref{tab:core_notations}): lower $c_{s,w}$ yields a slightly larger $\alpha_{s,w}$ (more reliance on judges). The amplitude parameter $\gamma$ is intentionally small to avoid week-to-week volatility.
+
+\subsubsection*{Safety valve (triggered, Bottom-2 only)}
+The valve targets one extreme failure mode: a historically strong performer falls into Bottom-2 under noisy votes. It is designed to be trigger-based, low-frequency, and minimally invasive: it only swaps the two Bottom-2 positions, leaving all other ranks unchanged.
+
+Given $(\alpha_{s,w},q)$, define the Bottom-2 set as the two contestants with the \emph{lowest} fused scores:
+\[
+    B^{(q)}_{s,w}=\text{Bottom-2 of }\{\mathrm{Score}^{(q)}_{i,s,w}\}_{i\in \mathcal{A}_{s,w}},
+    \qquad
+    \mathcal{S}^{(q)}_{s,w}=\mathcal{A}_{s,w}\setminus B^{(q)}_{s,w}.
+\]
+Using only information up to week $w$, we quantify ``historical strength'' by the cumulative moving average (CMA) of judge shares:
+\begin{equation}
+    CMA_{i,s,w}=\frac{1}{w}\sum_{\tau=1}^{w}S_{J,i,s,\tau}.
+    \label{eq:t4_cma}
+\end{equation}
+We standardize $CMA_{i,s,w}$ against the safe set to obtain a risk $Z$-score (with $\varepsilon$ stabilization):
+\begin{equation}
+    Z_{i,s,w}
+    =\frac{CMA_{i,s,w}-\mu^{(q)}_{s,w}}{\sigma^{(q)}_{s,w}+\varepsilon},
+    \quad
+    \mu^{(q)}_{s,w}=\frac{1}{|\mathcal{S}^{(q)}_{s,w}|}\sum_{k\in\mathcal{S}^{(q)}_{s,w}}CMA_{k,s,w},
+    \quad
+    (\sigma^{(q)}_{s,w})^2=\frac{1}{|\mathcal{S}^{(q)}_{s,w}|-1}\sum_{k\in\mathcal{S}^{(q)}_{s,w}}\!\!\bigl(CMA_{k,s,w}-\mu^{(q)}_{s,w}\bigr)^2.
+    \label{eq:t4_zscore}
+\end{equation}
+The valve triggers iff $\max_{i\in B^{(q)}_{s,w}} Z_{i,s,w}>Z_{th}$, with $Z_{th}=1.645$ (one-sided 95\%).
+
+When enabled ($I=1$) and triggered, adjudication is fully deterministic: eliminate, \emph{within Bottom-2}, the contestant with the lower current-week judge share,
+\begin{equation}
+    \mathrm{Elim}_{s,w}=\arg\min_{i\in B^{(q)}_{s,w}}S_{J,i,s,w}.
+    \label{eq:elim_rule_t4}
+\end{equation}
+To keep ``elimination = last place'' consistent for ranking-based evaluation, we only swap the two Bottom-2 positions: the eliminated contestant is placed last and the other is placed second-to-last; all remaining contestants keep their provisional ranks $\bar R^{F,(q)}_{i,s,w}$.
+
+\subsection{Robust Rule Selection: Three-Scenario Objectives, Pareto Front, and Knee Point}
+\label{subsec:t4_opt}
+
+\subsubsection*{Objectives and robustness aggregation}
+Let $\theta=(\alpha_0,\gamma,I)$. For each scenario $q\in\{0,L,U\}$, we replay the weekly rule over all valid slices and compute:
+\begin{itemize}
+    \item \textbf{Performance deviation $J_1^{(q)}(\theta)$:} a DCG-discounted squared error between rule-induced ranks and judge-induced ranks (prioritizing top-of-board fidelity).
+    \item \textbf{Audience deprivation $J_2^{(q)}(\theta)$:} summed per-slice Spearman correlation loss between fused ranks and audience ranks, plus an institutional cost for exceptions measured by rescue frequency (weight $\lambda=1.0$).
+\end{itemize}
+We aggregate three-scenario robustness by ``mean + sensitivity penalty'':
+\begin{equation}
+    \tilde J_k(\theta)=\frac{1}{3}\sum_{q}J_k^{(q)}(\theta)
+    +\tau\Bigl(\max_q J_k^{(q)}(\theta)-\min_q J_k^{(q)}(\theta)\Bigr),
+    \quad k\in\{1,2\},\ \tau=0.5.
+    \label{eq:robust_agg_t4}
+\end{equation}
+
+Here $\tau$ controls how strongly we penalize scenario-to-scenario spread (larger $\tau$ favors rules less sensitive to vote uncertainty), $\lambda$ scales the institutional cost of invoking exceptions, and $Z_{th}=1.645$ corresponds to a one-sided 95\% extremeness threshold to keep interventions rare and auditable.
+
+\subsubsection*{Search, Pareto filtering, and knee recommendation}
+We search a reproducible grid:
+\[
+    \alpha_0\in[0,1]\ (\Delta=0.01),\qquad
+    \gamma\in\{0,0.05,0.10,\ldots,0.30\},\qquad
+    I\in\{0,1\}.
+\]
+For each $\theta$, compute $(\tilde J_1(\theta),\tilde J_2(\theta))$, extract Pareto-nondominated rules, and select a knee point using the Kneedle algorithm\cite{satopaa2011}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\linewidth]{figures/task4/figure4-1_pareto.pdf}
+    \caption{\textbf{Pareto front and knee-point recommendation.} Horizontal: $\tilde J_1$; vertical: $\tilde J_2$; star = knee solution.}
+    \label{fig:t4_pareto}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Recommended rule and compact baseline comparison}
+With $\tau=0.5$ and $\lambda=1.0$, the knee-point rule is
+\[
+    \boxed{\ \alpha_0=0.35,\ \gamma=0.05,\ I=1\ }.
+\]
+Its robust summary (mean, range, and robust aggregate) is
+\[
+    (J_1^{\text{mean}},J_1^{\text{range}},\tilde J_1)=(13900.88,\,25708.75,\,26755.25),\qquad
+    (J_2^{\text{mean}},J_2^{\text{range}},\tilde J_2)=(68.31,\,116.22,\,126.42),
+\]
+where $J_k^{\text{mean}}=\frac{1}{3}\sum_q J_k^{(q)}$ and $J_k^{\text{range}}=\max_q J_k^{(q)}-\min_q J_k^{(q)}$.
+
+\begin{longtable}{lccccc}
+\caption{Representative rules (robust objective values)} \\
+\toprule
+Rule                                           & $\alpha_0$    & $\gamma$      & $I$        & $\tilde J_1$      & $\tilde J_2$    \\
+\midrule
+\endfirsthead
+
+\toprule
+Rule                                           & $\alpha_0$    & $\gamma$      & $I$        & $\tilde J_1$      & $\tilde J_2$    \\
+\midrule
+\endhead
+
+\midrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Audience-only extreme                          & 0.00          & 0.00          & 0          & 32304.18          & 0.00            \\
+Judge-only extreme                             & 1.00          & 0.00          & 0          & 0.00              & 187.72          \\
+Fixed-weight baseline                          & 0.40          & 0.00          & 0          & 25858.69          & 130.18          \\
+\textbf{Adaptive + safety valve (recommended)} & \textbf{0.35} & \textbf{0.05} & \textbf{1} & \textbf{26755.25} & \textbf{126.42} \\
+
+\end{longtable}
+\FloatBarrier
+
+\subsubsection*{Audit checks under the recommended rule}
+The adaptive response remains intentionally mild:
+\[
+    \alpha_{s,w}\in[0.35,\,0.40],\qquad \mathbb{E}[\alpha_{s,w}]=0.3796.
+\]
+The safety valve is genuinely low-frequency, triggering once over $261$ valid weekly slices:
+\[
+    L_{\mathrm{int}}=\frac{1}{261}=0.38\%.
+\]
+Figure~\ref{fig:t4_trigger} summarizes trigger incidence (by season) alongside the maximum observed risk level relative to $Z_{th}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\linewidth]{figures/task4/figure4-3_trigger_rate.pdf}
+    \caption{\textbf{Safety-valve incidence and risk level (by season).} Bars: trigger rate. Line: seasonal maximum $Z$ score. Dashed: $Z_{th}=1.645$.}
+    \label{fig:t4_trigger}
+\end{figure}
+\FloatBarrier
+
+\subsection*{Conclusion}
+The rule $(\alpha_0,\gamma,I)=(0.35,0.05,1)$ improves robustness while preserving the original share-fusion structure. Vote uncertainty is absorbed through a \emph{small, deterministic} shift toward judges via $\alpha_{s,w}$, and rare extreme failures are mitigated by a \emph{triggered, fully reproducible} exception that only adjusts Bottom-2 ordering (Eq.~\eqref{eq:elim_rule_t4}). The knee-point selection yields a stable compromise between technical-performance alignment and limiting audience deprivation under interval uncertainty.

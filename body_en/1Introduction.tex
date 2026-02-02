@@ -1,0 +1,29 @@
+\section{Introduction}
+
+\subsection{Background}
+
+\textit{Dancing with the Stars} (DWTS) is a televised competition where results rely on a hybrid aggregation of expert judge scores and public fan votes. Historically, this dual-source mechanism has sparked controversy when popular contestants with low technical scores advanced over skilled dancers, prompting producers to repeatedly revise voting rules. While fan vote totals remain undisclosed, the show's extensive history of judge scores and elimination outcomes provides a data-rich foundation. This study aims to reverse-engineer these unobserved preferences and audit the aggregation mechanisms to resolve the tension between technical merit and audience engagement.
+
+\subsection{Problem Statement}
+
+Using DWTS historical data\cite{comap2026}, we model judges' scoring, audience voting, and their aggregation, and address four tasks:
+
+\begin{enumerate}
+    \item \textbf{Task 1: Inferring audience voting.}\\
+    Using information such as judges' scores and observed eliminations, we estimate audience voting behavior and assess how well the inferred votes explain the realized elimination outcomes.
+    \item \textbf{Task 2: Comparing aggregation mechanisms.}\\
+    We compare voting rules historically used to combine judges' scores with audience votes. Applying each rule consistently to the same historical data, we quantify how outcomes change, with emphasis on weeks where judges and audiences disagree.
+    \item \textbf{Task 3: Explaining performance via contestant and partner characteristics.}\\
+    Incorporating attributes of celebrities and their professional partners, we analyze how these features relate to competition outcomes and whether they affect judges' scores and audience votes differently.
+    \item \textbf{Task 4: Designing an improved voting and elimination system.}\\
+    Building on the above analyses, we propose a more reasonable (or otherwise more compelling) mechanism and evaluate its potential effects to support producer decision-making.\cite{raiffa1968}
+\end{enumerate}
+
+\newpage
+\subsection{Our Work}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/Frame.pdf}
+\end{figure}
+\FloatBarrier

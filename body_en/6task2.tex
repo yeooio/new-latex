@@ -1,0 +1,197 @@
+% =========================
+% Task 2 (condensed MCM narrative; <=3 ToC subsections; core logic preserved)
+% =========================
+
+\section{Task 2: Auditing Vote-Combination Rules and Competition Design}
+\label{sec:task2}
+
+\subsection{Weekly Counterfactual Audit Setup (No Season Roll-Forward)}
+\label{subsec:t2_setup}
+
+Using Task~1 estimates of weekly fan-vote shares $\hat V_{i,s,w}$, we perform a \emph{weekly cross-sectional} counterfactual audit\cite{pearl2009}. For each season $s$ and week $w$, we hold fixed the same active set $\mathcal{A}_{s,w}$ and the observed judges' scores, then recompute the within-week ordering under alternative aggregation rules. We do \emph{not} roll the season forward: changing an elimination alters future contestant sets and performance trajectories, which are unobserved and would require forecasting, weakening auditability and reproducibility.
+
+Let $N_{s,w}=|\mathcal{A}_{s,w}|$. For each $i\in\mathcal{A}_{s,w}$, let $S_{J,i,s,w}$ be the within-week normalized judges' share and $\hat V_{i,s,w}$ the inferred within-week normalized fan share. Let $\operatorname{rank}_{\downarrow}(\cdot)$ denote descending rank (larger is better; rank 1 is best).
+
+\subsection{Mechanism Effects: Bias, Controversy, and Bottom-2}
+\label{subsec:t2_effects}
+
+\subsubsection*{Two aggregation mechanisms (applied to every week)}
+Let $\alpha\in[0,1]$ be the judges' weight. We audit two mechanisms $M\in\{\mathrm{Perc},\mathrm{Rank}\}$.
+
+\paragraph{Percentage (share fusion).}
+\[
+T^{\mathrm{Perc}}_{i,s,w}=\alpha\,S_{J,i,s,w}+(1-\alpha)\,\hat V_{i,s,w}.
+\]
+
+\paragraph{Rank (weighted Borda).}
+\[
+R^J_{i,s,w}=\operatorname{rank}_{\downarrow}\!\big(S_{J,i,s,w}\big),\qquad
+R^V_{i,s,w}=\operatorname{rank}_{\downarrow}\!\big(\hat V_{i,s,w}\big),
+\]
+map rank $r$ to Borda points\cite{borda1781} $P(r)=N_{s,w}-r+1$, then
+\[
+T^{\mathrm{Rank}}_{i,s,w}=\alpha\,P\!\big(R^J_{i,s,w}\big)+(1-\alpha)\,P\!\big(R^V_{i,s,w}\big).
+\]
+
+The weekly final ordering under mechanism $M$ is
+\[
+R^{M}_{Final,i,s,w}=\operatorname{rank}_{\downarrow}\!\big(T^{M}_{i,s,w}\big).
+\]
+
+\subsubsection*{Bias audit: alignment with judges vs.\ fans}
+Within each week $(s,w)$ we compute Spearman rank correlations\cite{spearman1904,kendall1948} between the final ordering and each side:
+\[
+\rho^{(s,w)}_{fan}=\rho\!\left(\mathbf{R}^{M}_{Final,s,w},\mathbf{R}^{V}_{s,w}\right),\qquad
+\rho^{(s,w)}_{judge}=\rho\!\left(\mathbf{R}^{M}_{Final,s,w},\mathbf{R}^{J}_{s,w}\right),
+\]
+then aggregate within season by weekly means:
+\[
+\overline{\rho}^{(s)}_{fan}=\mathbb{E}_{w}\!\left[\rho^{(s,w)}_{fan}\right],\qquad
+\overline{\rho}^{(s)}_{judge}=\mathbb{E}_{w}\!\left[\rho^{(s,w)}_{judge}\right].
+\]
+As a secondary descriptor we report $\Psi^{(s)}=\overline{\rho}^{(s)}_{fan}/\overline{\rho}^{(s)}_{judge}$, but interpret $\big(\overline{\rho}^{(s)}_{fan},\overline{\rho}^{(s)}_{judge}\big)$ as primary since the ratio can be unstable when the denominator is small or changes sign.
+
+\paragraph{Baseline at $\alpha=0.5$ (34 seasons).}
+Table~\ref{tab:bias-summary} summarizes across-season mean/median of $\overline{\rho}^{(s)}_{fan}$ and $\overline{\rho}^{(s)}_{judge}$; Figure~\ref{fig:bias-comparison} shows season-level distributions.
+
+\begin{table}[htbp]
+\centering
+\caption{Bias statistics for two aggregation mechanisms (34 seasons, $\alpha=0.5$). Across-season mean/median are computed over $\overline{\rho}^{(s)}_{fan}$ and $\overline{\rho}^{(s)}_{judge}$. $\Psi^{(s)}$ is summarized by its across-season median (IQR).}
+\label{tab:bias-summary}
+\begin{tabular}{lccccc}
+\toprule
+Mechanism
+& \multicolumn{2}{c}{$\overline{\rho}^{(s)}_{fan}$}
+& \multicolumn{2}{c}{$\overline{\rho}^{(s)}_{judge}$}
+& Median $\Psi^{(s)}$ (IQR) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Mean & Median & Mean & Median & \\
+\midrule
+Percentage & 0.042 & $-0.002$ & 0.658 & 0.677 & $-0.021$ \;([ $-0.146$, 0.117 ]) \\
+Rank       & 0.376 & 0.375     & 0.560 & 0.548 & 0.687 \;([ 0.532, 0.791 ]) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\noindent\textbf{Interpretation.}
+Rank markedly increases fan alignment (median $\overline{\rho}^{(s)}_{fan}\approx 0.375$) while retaining moderate judges alignment. Percentage remains closer to judges (median $\overline{\rho}^{(s)}_{judge}\approx 0.677$) but is near-zero and volatile with respect to fans. Across seasons, in \textbf{32/34} seasons $\Psi^{(s)}_{\mathrm{Perc}}<\Psi^{(s)}_{\mathrm{Rank}}$; Percentage yields higher $\overline{\rho}^{(s)}_{judge}$ in \textbf{27/34} seasons, while exceeding Rank on $\overline{\rho}^{(s)}_{fan}$ in only \textbf{2/34} seasons.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/task2/figure1_bias_comparison.pdf}
+  \caption{Bias comparison at $\alpha=0.5$: season-level distributions of $\overline{\rho}^{(s)}_{fan}$, $\overline{\rho}^{(s)}_{judge}$, and $\Psi^{(s)}$ under Percentage vs.\ Rank.}
+  \label{fig:bias-comparison}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Controversy stress test: high-disagreement weeks}
+To isolate judge--fan conflict, define within-week disagreement magnitude
+\[
+D_{i,s,w}=\big|R^J_{i,s,w}-R^V_{i,s,w}\big|.
+\]
+We label a record \textbf{high-controversy} if $D_{i,s,w} > 0.5\,N_{s,w}$. For each such record, mechanism-switch displacement is
+\[
+\Delta R = R_{factual}-R_{counterfactual},
+\]
+and \texttt{Outcome\_Flipped=True} if the weekly winner (rank 1) changes after switching mechanisms.
+
+Across 34 seasons, we identify \textbf{834} high-controversy records (590 in Percentage-era weeks; 244 in Rank-era weeks). The winner flips in \textbf{20.7\%} of cases (173/834). Displacement spans \textbf{[-9, 11]} with median $0$ and IQR \textbf{[-1, 2]}; flips concentrate in the tail of larger $|\Delta R|$, i.e., mechanism choice becomes outcome-critical precisely in high-conflict weeks.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/task2/figure2_rank_displacement.pdf}
+  \caption{High-controversy cases: distribution of $\Delta R$ under mechanism switching and displacement scale comparison for \texttt{Flipped} vs.\ \texttt{Not Flipped}.}
+  \label{fig:displacement}
+\end{figure}
+\FloatBarrier
+
+\paragraph{Prompt-highlighted celebrities.}
+Table~\ref{tab:controversy-cases} reports the four celebrities highlighted in the prompt.
+
+\begin{table}[htbp]
+\centering
+\caption{Mechanism-switch displacement for prompt-highlighted celebrities within the high-controversy subset.}
+\label{tab:controversy-cases}
+\begin{tabular}{lcccc}
+\toprule
+Celebrity & Seasons & \# records & $\max|\Delta R|$ & Flip rate \\
+\midrule
+Jerry Rice      & 2      & 4  & 2 & 50.0\% \\
+Billy Ray Cyrus & 4      & 3  & 6 & 33.3\% \\
+Bristol Palin   & 11, 15 & 10 & 6 & 0.0\%  \\
+Bobby Bones     & 27     & 3  & 6 & 33.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsubsection*{Bottom-2 intervention: elimination rewrite rate}
+We model the Bottom-2 modification as a weekly \emph{logic gate} applied after a combined-score mechanism $M$:
+\begin{enumerate}
+\item Identify the two lowest combined-score contestants as $E_{s,w}$ (Bottom-2).
+\item Eliminate the one with the lower judges share within $E_{s,w}$:
+\[
+\mathrm{Eliminated}_{s,w}=\arg\min_{i\in E_{s,w}} S_{J,i,s,w}.
+\]
+\end{enumerate}
+If this differs from automatic elimination of the single lowest combined-score contestant, set \texttt{Rescue\_Action=True}.
+
+Across \textbf{261} evaluated weeks, \texttt{Rescue\_Action=True} occurs \textbf{75} times:
+\[
+R_{rescue}=\frac{75}{261}\approx 28.7\%.
+\]
+Treating season $\ge 28$ as a plausible adoption window, the correction rate is \textbf{32.1\%} in late seasons (18/56) versus \textbf{27.8\%} in early seasons (57/205), implying Bottom-2 functions as a frequent, explicit intervention in crowded-bottom weeks.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\linewidth]{figures/task2/figure3_rescue_rate.pdf}
+  \caption{Season-level rescue rate of the Bottom-2 logic gate; dashed line marks the overall mean (28.7\%).}
+  \label{fig:rescue-rate}
+\end{figure}
+\FloatBarrier
+
+\subsection{Design Recommendation: Pareto Search, Sensitivity, and Robustness}
+\label{subsec:t2_design}
+
+\subsubsection*{Multi-objective design search}
+We parameterize a competition design by
+\[
+\theta=(\alpha,\; M,\; I),
+\]
+where $\alpha$ is judges weight, $M\in\{\mathrm{Perc},\mathrm{Rank}\}$ is the aggregation rule, and $I\in\{0,1\}$ toggles Bottom-2. Over all weekly cross-sections, we balance:
+\begin{align}
+  f_1(\theta) & = \sum_{s,w}\sum_{i\in\mathcal{A}_{s,w}} \big|R^{M}_{Final,i,s,w}-R^J_{i,s,w}\big|
+  \quad \text{(technical-consistency loss)}, \label{eq:t2_f1}\\
+  f_2(\theta) & = 1-\rho\!\left(\mathbf{R}^{M}_{Final},\mathbf{R}^{V}\right)
+  \quad \text{(audience-alignment loss)}. \label{eq:t2_f2}
+\end{align}
+Here $\mathbf{R}^{M}_{Final}$ and $\mathbf{R}^{V}$ are formed by concatenating weekly cross-sections (with consistent within-week rank direction). We apply NSGA-II\cite{deb2002} to approximate the Pareto front.
+
+We obtain \textbf{30} non-dominated solutions (25 Percentage; 5 Rank), with Bottom-2 enabled in only \textbf{2} solutions, suggesting limited Pareto value for frequent intervention. A curvature knee-point\cite{satopaa2011} yields the recommended compromise:
+\[
+M=\mathrm{Percentage},\quad \alpha=0.4018,\quad I=\mathrm{False},
+\qquad
+f_1=4587,\;\; f_2=0.6721.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/task2/figure4_pareto_front.pdf}
+  \caption{NSGA-II Pareto front (x-axis $f_1$, y-axis $f_2$) with markers by mechanism and Bottom-2 status; knee-point highlighted.}
+  \label{fig:pareto}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Robustness note: fan-vote estimation error}
+Because $\hat V_{i,s,w}$ is inferred, we perturb fan shares multiplicatively, renormalize within-week, and recompute season-level alignment summaries. As noise increases, $\Psi^{(s)}$ becomes rapidly more variable and may become unstable when $\overline{\rho}^{(s)}_{judge}$ is small or changes sign. Accordingly, conclusions are anchored on the stable cross-season contrast in $\big(\overline{\rho}^{(s)}_{fan},\overline{\rho}^{(s)}_{judge}\big)$ rather than any single ratio value.
+
+Specifically, for a given noise level $\delta$, we set $\tilde V_{i,s,w}\propto \hat V_{i,s,w}(1+\epsilon_{i,s,w})$ with $\epsilon_{i,s,w}\sim \mathrm{Unif}[-\delta,\delta]$, and renormalize so $\sum_{i\in\mathcal{A}_{s,w}}\tilde V_{i,s,w}=1$ before recomputing the season-level summaries.
+
+\subsubsection*{Task-2 outputs (prompt mapping)}
+\begin{itemize}
+  \item \textbf{Across-season contrast:} Percentage is systematically closer to judges; Rank more consistently reflects audience preference (Table~\ref{tab:bias-summary}, Fig.~\ref{fig:bias-comparison}).
+  \item \textbf{Controversy sensitivity:} In high-disagreement weeks, switching mechanisms flips weekly winners in \textbf{20.7\%} of cases and can induce large displacements (Fig.~\ref{fig:displacement}; Table~\ref{tab:controversy-cases}).
+  \item \textbf{Bottom-2 impact:} Bottom-2 rewrites eliminations in \textbf{28.7\%} of evaluated weeks (Fig.~\ref{fig:rescue-rate}).
+  \item \textbf{Recommendation:} Pareto search supports \textbf{Percentage with $\alpha\approx 0.40$} and \textbf{Bottom-2 disabled by default}, reserving intervention for formats that explicitly prioritize technical credibility (Fig.~\ref{fig:pareto}).
+\end{itemize}

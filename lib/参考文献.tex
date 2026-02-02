@@ -1,0 +1,125 @@
+\section{Equation References for Task 2}
+
+This file lists each equation used in Task 2, provides the English LaTeX version, and cites a standard reference that supports the underlying method.
+
+\subsection{Data Preparation}
+
+\paragraph{Percentage normalization}
+\begin{equation}
+S_{i,w}^{\mathrm{norm}} = \frac{S_{i,w}^{\mathrm{raw}}}{\sum_{j=1}^{N_w} S_{j,w}^{\mathrm{raw}}}
+\label{eq:percentage-normalization}
+\end{equation}
+\noindent This is standard score proportioning to remove scale effects within a week \cite{jain1984proportional}.
+
+\paragraph{Borda score transformation}
+\begin{equation}
+P_{i,w} = N_w - R_{i,w} + 1
+\label{eq:borda-score}
+\end{equation}
+\noindent This is the classic Borda count linear scoring rule \cite{borda1781}.
+
+\subsection{Bias Audit}
+
+\paragraph{Spearman rank correlation ratio (Audience Power Index)}
+\begin{equation}
+\Psi = \frac{\rho(\mathrm{Final\_Rank}_{\mathrm{Perc}},\ \mathrm{Fan\_Rank})}{\rho(\mathrm{Final\_Rank}_{\mathrm{Rank}},\ \mathrm{Fan\_Rank})}
+\label{eq:audience-power-index}
+\end{equation}
+\noindent Spearman's $\rho$ measures rank association \cite{spearman1904}.
+
+\subsection{Stress Test / Controversy Screening}
+
+\paragraph{Divergence score}
+\begin{equation}
+\Omega_{i,w} = \left| R_{S,i,w} - R_{V,i,w} \right|
+\label{eq:divergence}
+\end{equation}
+\noindent Divergence is a rank-distance measure derived from ordinal comparison methods \cite{kendall1948rank}.
+
+\paragraph{Rank displacement under counterfactual}
+\begin{equation}
+\Delta R = R_{\mathrm{factual}} - R_{\mathrm{counterfactual}}
+\label{eq:rank-displacement}
+\end{equation}
+\noindent Counterfactual comparison follows standard causal counterfactual reasoning \cite{pearl2009}.
+
+\subsection{Bottom-2 Logic Gate}
+
+\paragraph{Elimination rule}
+\begin{equation}
+\mathrm{Eliminated}_{i,w} = \arg\min_{i \in E} \left( S_{i,w}^{\mathrm{norm}} \right)
+\label{eq:elimination-rule}
+\end{equation}
+\noindent This is a deterministic decision rule based on minimum score in a candidate set \cite{raiffa1968}.
+
+\paragraph{Rescue rate}
+\begin{equation}
+R_{\mathrm{rescue}} = \frac{\text{Number of successful judge rescues}}{\text{Number of high-controversy weeks}}
+\label{eq:rescue-rate}
+\end{equation}
+\noindent This is a standard event-rate definition \cite{agresti2013}.
+
+\subsection{Multi-Objective Optimization}
+
+\paragraph{NSGA-II optimization}
+\begin{equation}
+\min f_1 = \sum \left| R_{\mathrm{Final}} - R_{S} \right|, \qquad
+\max f_2 = \sum \left| R_{\mathrm{Final}} - R_{V} \right|
+\label{eq:nsga2-objectives}
+\end{equation}
+\noindent Multi-objective optimization with NSGA-II follows Deb et\ al. \cite{deb2002}.
+
+\paragraph{Knee point selection}
+\noindent The knee-point (``kneedle'') selection criterion follows Satopaa et\ al. \cite{satopaa2011}.
+
+\subsection{Sensitivity Analysis}
+
+\paragraph{Multiplicative noise injection}
+\begin{equation}
+\hat{V}' = \hat{V} \times \epsilon, \qquad \epsilon \sim U(1-\alpha,\ 1+\alpha)
+\label{eq:noise-injection}
+\end{equation}
+\noindent Monte Carlo perturbation follows classical Monte Carlo simulation \cite{metropolis1949}.
+
+\paragraph{Sensitivity index (CV ratio)}
+\begin{equation}
+S = \left| \frac{\Delta \Psi / \bar{\Psi}}{\Delta \hat{V} / \hat{V}} \right| = \frac{CV_{\Psi}}{CV_{\hat{V}}}
+\label{eq:sensitivity-index}
+\end{equation}
+\noindent The coefficient of variation is a standard normalized dispersion measure \cite{everitt2006}.
+
+\section*{References}
+\begin{thebibliography}{99}
+\bibitem{borda1781}
+J.-C. de Borda. \textit{M\'emoire sur les \`Elections au Scrutin}. Histoire de l'Acad\'emie Royale des Sciences, 1781.
+
+\bibitem{spearman1904}
+C. Spearman. ``The Proof and Measurement of Association between Two Things.'' \textit{The American Journal of Psychology}, 15(1):72--101, 1904.
+
+\bibitem{kendall1948rank}
+M. G. Kendall. \textit{Rank Correlation Methods}. Charles Griffin, 1948.
+
+\bibitem{pearl2009}
+J. Pearl. \textit{Causality: Models, Reasoning, and Inference}. 2nd ed., Cambridge University Press, 2009.
+
+\bibitem{raiffa1968}
+H. Raiffa. \textit{Decision Analysis}. Addison-Wesley, 1968.
+
+\bibitem{agresti2013}
+A. Agresti. \textit{Categorical Data Analysis}. 3rd ed., Wiley, 2013.
+
+\bibitem{deb2002}
+K. Deb, A. Pratap, S. Agarwal, and T. Meyarivan. ``A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II.'' \textit{IEEE Transactions on Evolutionary Computation}, 6(2):182--197, 2002.
+
+\bibitem{satopaa2011}
+V. Satopaa, J. Albrecht, D. Irwin, and B. Raghavan. ``Finding a `Kneedle' in a Haystack: Detecting Knee Points in System Behavior.'' In \textit{ICDM Workshops}, 2011.
+
+\bibitem{metropolis1949}
+N. Metropolis and S. Ulam. ``The Monte Carlo Method.'' \textit{Journal of the American Statistical Association}, 44(247):335--341, 1949.
+
+\bibitem{everitt2006}
+B. S. Everitt. \textit{The Cambridge Dictionary of Statistics}. Cambridge University Press, 3rd ed., 2006.
+
+\bibitem{jain1984proportional}
+R. Jain, D.-M. W. Chiu, and W. Hawe. ``A Quantitative Measure of Fairness and Discrimination for Resource Allocation in Shared Computer Systems.'' DEC Research Report TR-301, 1984.
+\end{thebibliography}

@@ -1,0 +1,33 @@
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Background}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Problem Statement}{2}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Our Work}{3}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Preparation for Modeling}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Model Assumptions}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Notations}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Data Preprocessing}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Task 1: Recovering the Fan-Vote Distribution}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Weekly slice construction and observable inputs}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}GLBI: Generalized Logic Boundary Inversion}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Diagnostics, Uncertainty, and Sensitivity (Deliverables)}{7}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Task 2: Auditing Vote-Combination Rules and Competition Design}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Weekly Counterfactual Audit Setup (No Season Roll-Forward)}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Mechanism Effects: Bias, Controversy, and Bottom-2}{10}{subsection.4.2}%
+\contentsline {paragraph}{Percentage (share fusion).}{10}{section*.26}%
+\contentsline {paragraph}{Rank (weighted Borda).}{10}{section*.27}%
+\contentsline {paragraph}{Baseline at $\alpha =0.5$ (34 seasons).}{10}{section*.29}%
+\contentsline {paragraph}{Prompt-highlighted celebrities.}{12}{section*.34}%
+\contentsline {subsection}{\numberline {4.3}Design Recommendation: Pareto Search, Sensitivity, and Robustness}{13}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Task 3: Attribution Consistency Between Judges and Fans}{14}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Season-Level Alignment and Comparable Outcomes}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Isomorphic Dual-Source Linear Mixed Model (DS-LMM)}{15}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Consistency Diagnostics, Sensitivity Stress Tests, and Results}{15}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Task 4: Robust Rule Design Under Vote Uncertainty}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Weekly-Slice Framework on a Unified Share Scale}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Robust Scoring Rule: Adaptive Fusion with a Bottom-2 Safety Valve}{18}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Robust Rule Selection: Three-Scenario Objectives, Pareto Front, and Knee Point}{19}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Model Summary}{22}{section.7}%
+\contentsline {section}{\numberline {8}References}{24}{section.8}%
+\contentsline {section}{Report on the Use of AI Tools}{25}{section*.68}%
+\contentsline {paragraph}{Representative output (summary).}{27}{section*.77}%
+\contentsline {paragraph}{Representative output (summary).}{27}{section*.80}%

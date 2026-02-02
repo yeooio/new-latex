@@ -1,0 +1,180 @@
+% =========================
+% Task 1 (condensed; narrative MCM style; <=3 ToC subsections)
+% =========================
+
+\section{Task 1: Recovering the Fan-Vote Distribution}
+\label{sec:task1}
+
+\subsection{Weekly slice construction and observable inputs}
+\label{subsec:t1_inputs}
+
+Fan votes are unobserved. We reshape the season-wide wide table into independent weekly cross-sections (slices) $(s,w)$ and build constraints using only reproducible numerical fields.
+
+\subsubsection*{Active set and judge-side weekly input}
+Using the dataset convention that judge scores become $0$ after a contestant exits, define the weekly total judges' score
+$
+S^{raw}_{i,s,w}
+$
+and the active set
+\[
+\mathcal{A}_{s,w}=\{\, i \mid S^{raw}_{i,s,w}>0 \,\},\qquad N_{s,w}=|\mathcal{A}_{s,w}|.
+\]
+To reflect the prompt-described rule change, we encode judges by season:
+\begin{itemize}
+  \item \textbf{Percent scheme (Season 3--27):} within-week normalized judge share
+  \[
+  S_{J,i,s,w}=\frac{S^{raw}_{i,s,w}}{\sum_{j\in\mathcal{A}_{s,w}} S^{raw}_{j,s,w}}.
+  \]
+  \item \textbf{Rank scheme (Season 1--2 and Season 28+):} within-week \emph{Dense Rank} (descending) $R^J_{i,s,w}$, where $1$ is best and ties share the same rank.
+\end{itemize}
+
+\subsubsection*{Observed outcome constraints}
+Each slice $(s,w)$ contributes:
+\begin{enumerate}
+  \item the judge-side input ($S_{J,i,s,w}$ or $R^J_{i,s,w}$),
+  \item the observed eliminated set $E_{s,w}\subseteq\mathcal{A}_{s,w}$ (possibly empty or multiple),
+  \item for nonstandard weeks (e.g., finale / no-elimination), season placement $P_{i,s}$ is used only when necessary to impose \emph{minimal} ordering information.
+\end{enumerate}
+
+\subsection{GLBI: Generalized Logic Boundary Inversion}
+\label{subsec:t1_glbi}
+
+We run GLBI independently for each $(s,w)$. The core idea is to sample fan vote shares on the simplex\cite{metropolis1949}, fuse them with judges under the season rule, and retain only those samples that can reproduce the observed elimination logic for that week.
+
+\subsubsection*{Step A: sample fan vote shares on the simplex}
+For the active contestants in $(s,w)$, draw $N$ i.i.d.\ vote-share vectors:
+\[
+(V_{i,s,w})_{i\in\mathcal{A}_{s,w}} \sim \mathrm{Dirichlet}(\mathbf{1}),
+\qquad N=100{,}000 \text{ per week}.
+\]
+This is uniform over the simplex and requires no tuning priors.
+
+Equivalently, $\mathrm{Dirichlet}(\mathbf{1})$ acts as an uninformative prior and avoids biasing the inversion toward either concentrated or diffuse vote patterns.
+
+\subsubsection*{Step B: fuse judges and fans under the season rule}
+\begin{itemize}
+  \item \textbf{Percent scheme:} combined score
+  \[
+  T_{i,s,w}=S_{J,i,s,w}+V_{i,s,w},
+  \qquad \text{eliminate the \emph{lowest} } T_{i,s,w}.
+  \]
+  \item \textbf{Rank scheme:} convert $V$ to Dense Rank $R^V_{i,s,w}$ (descending, $1$ best), then
+  \[
+  T_{i,s,w}=R^J_{i,s,w}+R^V_{i,s,w},
+  \qquad \text{eliminate the \emph{highest} } T_{i,s,w}.
+  \]
+\end{itemize}
+
+\subsubsection*{Step C: mechanism-aligned logic filtering}
+We map each week to a mechanism label based on its observed structure, and declare a sampled vote vector \emph{feasible} iff it matches the elimination boundary implied by the mechanism:
+\begin{itemize}
+  \item \textbf{Single elimination:} the observed eliminated contestant lies in the worst combined-score group (boundary ties allowed).
+  \item \textbf{Multiple elimination (Multi):} every eliminated contestant is strictly worse than every non-eliminated contestant (no cross-boundary ties).
+  \item \textbf{Bottom-2 structure:} the observed eliminated contestant lies in the worst-two set under Dense Rank in the ``worse'' direction (ties may enlarge this set).
+  \item \textbf{No-elimination / finale-type weeks:} enforce only the minimal within-week ordering implied by $P_{i,s}$ (used sparingly).
+\end{itemize}
+Let $\Omega_{s,w}$ denote the retained feasible sample set.
+
+\subsubsection*{Step D: fan-vote estimates and uncertainty intervals}
+For each contestant-week, report the posterior mean over feasible samples and a central quantile interval:
+\[
+\hat V_{i,s,w}=\mathbb{E}\!\left[V_{i,s,w}\mid \Omega_{s,w}\right],\qquad
+[V^L_{i,s,w},V^U_{i,s,w}]=\mathrm{Quantile\ Interval}\!\left(V_{i,s,w}\mid \Omega_{s,w}\right).
+\]
+These weekly outputs feed Task~2 (counterfactual weekly audits) and are aggregated to season scale for Task~3.
+
+\subsection{Diagnostics, Uncertainty, and Sensitivity (Deliverables)}
+\label{subsec:t1_diag}
+
+\subsubsection*{Coverage and feasibility}
+Applying GLBI to Seasons 1--34 yields 261 valid weekly slices and 2251 contestant--week vote records. We skip 25 slices when the observed structure provides insufficient ordering constraints (typically finale / no-elimination patterns).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Task 1 inversion coverage (Seasons 1--34).}
+  \label{tab:task1_coverage_opt}
+  \begin{tabular}{lcc}
+    \toprule
+    Item & Value & Notes \\
+    \midrule
+    Seasons covered & 34 & Season 1--34 \\
+    Valid weekly slices & 261 & completed inversion + filtering \\
+    Skipped weekly slices & 25 & insufficient constraints \\
+    Contestant--week records & 2251 & with $\hat V$ and interval \\
+    Samples per week $N$ & 100{,}000 & $\mathrm{Dirichlet}(\mathbf{1})$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsubsection*{Consistency: feasible-set fraction}
+We quantify whether the observed outcome is explainable under the encoded rule via
+\[
+K_{s,w}=\frac{|\Omega_{s,w}|}{N}.
+\]
+All retained slices satisfy $K_{s,w}>0$. Empirically, $K_{s,w}$ varies widely (mean 0.216, median 0.202; min 0.001, max 0.717). Weeks with $K_{s,w}<0.05$ and $K_{s,w}<0.10$ account for 6.90\% and 18.01\%, respectively.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/task1/figure1_consistency_distribution.pdf}
+  \caption{Weekly consistency $K_{s,w}$ (kernel density; dashed lines at $0.05$ and $0.10$).}
+  \label{fig:consistency_dist_opt}
+\end{figure}
+
+\subsubsection*{Certainty: interval contraction and identifiability}
+Feasibility does not imply identifiability. We measure concentration of admissible vote shares by
+\[
+C_{i,s,w}=\frac{1}{\mathrm{IQR}(V_{i,s,w})},\qquad
+\mathrm{Avg\_Certainty}_{s,w}=\frac{1}{N_{s,w}} \sum_{i\in\mathcal{A}_{s,w}} C_{i,s,w},
+\]
+and summarize interval width via
+\[
+\overline{W}_{s,w}=\frac{1}{N_{s,w}} \sum_{i\in\mathcal{A}_{s,w}} (V^U_{i,s,w}-V^L_{i,s,w}).
+\]
+Across weeks, $\mathrm{Avg\_Certainty}_{s,w}$ is strongly (negatively) associated with $\overline{W}_{s,w}$; the median weekly average certainty is 12.15.
+
+\subsubsection*{How weekly structures affect tightness vs.\ identifiability}
+Elimination structures change boundary requirements and therefore shift both $K_{s,w}$ and certainty:
+\begin{itemize}
+  \item \textbf{Multi} (strict separation) typically reduces $K_{s,w}$ but increases certainty;
+  \item \textbf{Bottom-2} (membership constraint) typically increases $K_{s,w}$ but lowers certainty;
+  \item \textbf{Single} is intermediate; \textbf{finale/no-elimination} depends on available ordering signals.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/task1/Figure3_Consistency_Certainty.pdf}
+  \caption{Mechanism-wise distributions of $K_{s,w}$ and $\mathrm{Avg\_Certainty}_{s,w}$.}
+  \label{fig:mechanism_box_opt}
+\end{figure}
+\FloatBarrier
+
+\subsubsection*{Robustness to judge-input perturbations}
+We stress-test sensitivity by perturbing judge-side inputs with up to $5\%$ relative noise, re-running GLBI, and summarizing stability using $\Psi$ (defined in Table~\ref{tab:core_notations}). Within this range, inversion remains structurally stable; mechanism-wise bias summaries and $\Psi$ distribution are reported in Table~\ref{tab:bias-summary}.
+
+Concretely, we apply i.i.d.\ multiplicative noise $\epsilon_{i,s,w}\sim \mathrm{Unif}[-0.05,0.05]$ to raw judge totals $\tilde S^{raw}_{i,s,w}=S^{raw}_{i,s,w}(1+\epsilon_{i,s,w})$, then recompute $S_{J,i,s,w}$ (Percent) or $R^J_{i,s,w}$ (Rank) and re-run Steps~B--D.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bias statistics under judge-input perturbations (34 seasons, $\alpha=0.5$).}
+  \label{tab:bias-summary}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccc}
+      \toprule
+      Mechanism
+      & $\mathrm{mean}(\overline{\rho}_{fan})$ & $\mathrm{median}(\overline{\rho}_{fan})$
+      & $\mathrm{mean}(\overline{\rho}_{judge})$ & $\mathrm{median}(\overline{\rho}_{judge})$
+      & Median $\Psi$ (IQR) \\
+      \midrule
+      Percentage & 0.042 & $-0.002$ & 0.658 & 0.677 & $-0.021$ ([ $-0.146$, 0.117 ]) \\
+      Rank       & 0.376 & 0.375    & 0.560 & 0.548 & 0.687  ([ 0.532, 0.791 ]) \\
+      \bottomrule
+    \end{tabular}
+  }
+\end{table}
+\FloatBarrier
+
+\subsubsection*{Deliverables for downstream tasks}
+Task~1 outputs contestant-week fan-vote estimates $(\hat V_{i,s,w},[V^L_{i,s,w},V^U_{i,s,w}])$ for each valid slice, plus week-level diagnostics $(K_{s,w},\mathrm{Avg\_Certainty}_{s,w},\overline{W}_{s,w})$. These provide a unified quantitative input to:
+(i) Task~2 counterfactual audits on the same weekly slices; and
+(ii) Task~3 season-level aggregation for judge--fan attribution and consistency analysis.

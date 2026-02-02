@@ -1,0 +1,835 @@
+Contestant_Name,Season_ID,Divergence_Score,Factual_Method,Counter_Method,Actual_Final_Rank,Simulated_Final_Rank,Rank_Displacement,Outcome_Flipped
+John O'Hurley,1,4,Rank,Percentage,1,3,-2,True
+Evander Holyfield,1,5,Rank,Percentage,4,1,3,True
+Kelly Monaco,1,3,Rank,Percentage,1,1,0,False
+Rachel Hunter,1,3,Rank,Percentage,1,2,-1,True
+Joey McIntyre,1,3,Rank,Percentage,2,1,1,True
+George Hamilton,2,6,Rank,Percentage,4,5,-1,False
+Giselle Fernandez,2,7,Rank,Percentage,7,3,4,False
+Master P,2,9,Rank,Percentage,7,9,-2,False
+Drew Lachey,2,7,Rank,Percentage,1,1,0,False
+Lisa Rinna,2,5,Rank,Percentage,4,4,0,False
+Stacy Keibler,2,6,Rank,Percentage,1,1,0,False
+Master P,2,8,Rank,Percentage,6,5,1,False
+Drew Lachey,2,6,Rank,Percentage,6,2,4,False
+Stacy Keibler,2,5,Rank,Percentage,1,2,-1,True
+Jerry Rice,2,5,Rank,Percentage,5,4,1,False
+Master P,2,7,Rank,Percentage,5,5,0,False
+Drew Lachey,2,6,Rank,Percentage,3,3,0,False
+George Hamilton,2,5,Rank,Percentage,2,2,0,False
+Drew Lachey,2,5,Rank,Percentage,2,1,1,True
+Jerry Rice,2,4,Rank,Percentage,2,1,1,True
+Jerry Rice,2,3,Rank,Percentage,2,4,-2,False
+Drew Lachey,2,3,Rank,Percentage,2,3,-1,False
+Jerry Rice,2,3,Rank,Percentage,3,1,2,True
+Emmitt Smith,3,7,Percentage,Rank,2,2,0,False
+Willa Ford,3,7,Percentage,Rank,4,10,-6,False
+Sara Evans,3,9,Percentage,Rank,10,2,8,False
+Jerry Springer,3,7,Percentage,Rank,9,2,7,False
+Monique Coleman,3,7,Percentage,Rank,2,7,-5,False
+Joey Lawrence,3,7,Percentage,Rank,1,1,0,False
+Jerry Springer,3,9,Percentage,Rank,7,7,0,False
+Harry Hamlin,3,5,Percentage,Rank,9,9,0,False
+Vivica A. Fox,3,6,Percentage,Rank,1,2,-1,True
+Monique Coleman,3,7,Percentage,Rank,2,4,-2,False
+Emmitt Smith,3,8,Percentage,Rank,8,7,1,False
+Jerry Springer,3,6,Percentage,Rank,6,7,-1,False
+Mario Lopez,3,6,Percentage,Rank,1,2,-1,True
+Sara Evans,3,7,Percentage,Rank,5,6,-1,False
+Jerry Springer,3,5,Percentage,Rank,4,6,-2,False
+Monique Coleman,3,4,Percentage,Rank,5,3,2,False
+Willa Ford,3,6,Percentage,Rank,6,6,0,False
+Jerry Springer,3,5,Percentage,Rank,2,4,-2,False
+Monique Coleman,3,3,Percentage,Rank,4,2,2,False
+Emmitt Smith,3,3,Percentage,Rank,2,2,0,False
+Joey Lawrence,3,2,Percentage,Rank,3,3,0,False
+Clyde Drexler,4,10,Percentage,Rank,7,9,-2,False
+Laila Ali,4,9,Percentage,Rank,1,4,-3,True
+Apolo Anton Ohno,4,7,Percentage,Rank,2,4,-2,False
+Shandi Finnessey,4,8,Percentage,Rank,9,9,0,False
+John Ratzenberger,4,7,Percentage,Rank,8,8,0,False
+Ian Ziering,4,6,Percentage,Rank,2,2,0,False
+Clyde Drexler,4,9,Percentage,Rank,6,8,-2,False
+Joey Fatone,4,8,Percentage,Rank,5,5,0,False
+Leeza Gibbons,4,7,Percentage,Rank,3,3,0,False
+John Ratzenberger,4,5,Percentage,Rank,8,2,6,False
+Clyde Drexler,4,8,Percentage,Rank,7,8,-1,False
+Apolo Anton Ohno,4,5,Percentage,Rank,2,2,0,False
+Joey Fatone,4,7,Percentage,Rank,1,2,-1,True
+Apolo Anton Ohno,4,6,Percentage,Rank,1,1,0,False
+Billy Ray Cyrus,4,6,Percentage,Rank,7,1,6,True
+John Ratzenberger,4,6,Percentage,Rank,6,5,1,False
+Laila Ali,4,5,Percentage,Rank,2,2,0,False
+Apolo Anton Ohno,4,4,Percentage,Rank,1,1,0,False
+Billy Ray Cyrus,4,4,Percentage,Rank,5,5,0,False
+Billy Ray Cyrus,4,5,Percentage,Rank,5,5,0,False
+Joey Fatone,4,4,Percentage,Rank,2,3,-1,False
+Ian Ziering,4,3,Percentage,Rank,4,1,3,True
+Apolo Anton Ohno,4,3,Percentage,Rank,1,1,0,False
+Jane Seymour,5,7,Percentage,Rank,3,10,-7,False
+Sabrina Bryan,5,7,Percentage,Rank,1,2,-1,True
+Floyd Mayweather Jr. ,5,10,Percentage,Rank,11,7,4,False
+Helio Castroneves,5,7,Percentage,Rank,2,5,-3,False
+Mel B,5,8,Percentage,Rank,4,11,-7,False
+Wayne Newton,5,8,Percentage,Rank,10,7,3,False
+Sabrina Bryan,5,7,Percentage,Rank,2,4,-2,False
+Albert Reed,5,6,Percentage,Rank,11,11,0,False
+Helio Castroneves,5,9,Percentage,Rank,1,4,-3,True
+Wayne Newton,5,10,Percentage,Rank,7,9,-2,False
+Mark Cuban,5,8,Percentage,Rank,9,9,0,False
+Jane Seymour,5,7,Percentage,Rank,2,2,0,False
+Sabrina Bryan,5,6,Percentage,Rank,1,1,0,False
+Floyd Mayweather Jr. ,5,6,Percentage,Rank,8,4,4,False
+Mel B,5,8,Percentage,Rank,3,4,-1,False
+Mark Cuban,5,8,Percentage,Rank,9,4,5,False
+Cameron Mathison,5,5,Percentage,Rank,4,5,-1,False
+Sabrina Bryan,5,7,Percentage,Rank,1,5,-4,True
+Mark Cuban,5,8,Percentage,Rank,8,8,0,False
+Mel B,5,6,Percentage,Rank,1,2,-1,True
+Marie Osmond,5,6,Percentage,Rank,6,2,4,False
+Jane Seymour,5,6,Percentage,Rank,4,5,-1,False
+Mel B,5,5,Percentage,Rank,1,1,0,False
+Marie Osmond,5,4,Percentage,Rank,5,5,0,False
+Cameron Mathison,5,4,Percentage,Rank,4,2,2,False
+Mel B,5,4,Percentage,Rank,3,2,1,False
+Helio Castroneves,5,3,Percentage,Rank,1,1,0,False
+Marie Osmond,5,4,Percentage,Rank,3,3,0,False
+Marie Osmond,5,3,Percentage,Rank,2,3,-1,False
+Steve Guttenberg,6,10,Percentage,Rank,10,10,0,False
+Jason Taylor,6,9,Percentage,Rank,2,4,-2,False
+Kristi Yamaguchi,6,8,Percentage,Rank,1,1,0,False
+Adam Carolla,6,7,Percentage,Rank,9,4,5,False
+Priscilla Presley,6,6,Percentage,Rank,2,3,-1,False
+Marissa Jaret Winokur,6,9,Percentage,Rank,7,9,-2,False
+Kristi Yamaguchi,6,8,Percentage,Rank,1,3,-2,True
+Priscilla Presley,6,7,Percentage,Rank,8,4,4,False
+Jason Taylor,6,7,Percentage,Rank,2,4,-2,False
+Kristi Yamaguchi,6,5,Percentage,Rank,1,1,0,False
+Marlee Matlin,6,6,Percentage,Rank,5,3,2,False
+Kristi Yamaguchi,6,6,Percentage,Rank,1,3,-2,True
+Shannon Elizabeth,6,4,Percentage,Rank,5,1,4,True
+Kristi Yamaguchi,6,5,Percentage,Rank,1,2,-1,True
+Cristian de la Fuente,6,5,Percentage,Rank,5,5,0,False
+Jason Taylor,6,4,Percentage,Rank,1,1,0,False
+Cristian de la Fuente,6,3,Percentage,Rank,1,1,0,False
+Marissa Jaret Winokur,6,4,Percentage,Rank,4,3,1,False
+Cloris Leachman,7,11,Percentage,Rank,7,9,-2,False
+Toni Braxton,7,8,Percentage,Rank,2,5,-3,False
+Rocco DiSpirito,7,9,Percentage,Rank,11,9,2,False
+Brooke Burke,7,10,Percentage,Rank,1,5,-4,True
+Cloris Leachman,7,10,Percentage,Rank,6,7,-1,False
+Misty May-Treanor,7,7,Percentage,Rank,10,10,0,False
+Warren Sapp,7,8,Percentage,Rank,3,3,0,False
+Rocco DiSpirito,7,8,Percentage,Rank,5,7,-2,False
+Brooke Burke,7,6,Percentage,Rank,1,1,0,False
+Maurice Greene,7,7,Percentage,Rank,8,4,4,False
+Lance Bass,7,7,Percentage,Rank,2,4,-2,False
+Brooke Burke,7,6,Percentage,Rank,1,2,-1,True
+Cloris Leachman,7,5,Percentage,Rank,7,6,1,False
+Lance Bass,7,6,Percentage,Rank,6,2,4,False
+Brooke Burke,7,6,Percentage,Rank,1,2,-1,True
+Maurice Greene,7,5,Percentage,Rank,6,3,3,False
+Lance Bass,7,4,Percentage,Rank,1,1,0,False
+Brooke Burke,7,4,Percentage,Rank,2,6,-4,False
+Warren Sapp,7,5,Percentage,Rank,4,4,0,False
+Brooke Burke,7,4,Percentage,Rank,1,2,-1,True
+Cody Linley,7,3,Percentage,Rank,3,1,2,True
+Brooke Burke,7,3,Percentage,Rank,1,1,0,False
+Gilles Marini,8,10,Percentage,Rank,1,2,-1,True
+David Alan Grier,8,8,Percentage,Rank,12,10,2,False
+Shawn Johnson,8,7,Percentage,Rank,3,4,-1,False
+Steve Wozniak,8,9,Percentage,Rank,9,4,5,False
+Steve-O,8,12,Percentage,Rank,10,10,0,False
+Melissa Rycroft,8,10,Percentage,Rank,2,10,-8,False
+Shawn Johnson,8,9,Percentage,Rank,2,3,-1,False
+Steve Wozniak,8,11,Percentage,Rank,11,7,4,False
+Steve-O,8,9,Percentage,Rank,10,7,3,False
+Melissa Rycroft,8,10,Percentage,Rank,3,4,-1,False
+Gilles Marini,8,7,Percentage,Rank,1,1,0,False
+Lawrence Taylor,8,6,Percentage,Rank,8,4,4,False
+Steve-O,8,9,Percentage,Rank,9,8,1,False
+Melissa Rycroft,8,7,Percentage,Rank,2,8,-6,False
+Gilles Marini,8,7,Percentage,Rank,1,2,-1,True
+Lawrence Taylor,8,6,Percentage,Rank,7,6,1,False
+Lil' Kim,8,5,Percentage,Rank,3,2,1,False
+Steve-O,8,8,Percentage,Rank,6,6,0,False
+Ty Murray,8,6,Percentage,Rank,7,3,4,False
+Lil' Kim,8,5,Percentage,Rank,1,1,0,False
+Melissa Rycroft,8,5,Percentage,Rank,2,7,-5,False
+Ty Murray,8,5,Percentage,Rank,6,3,3,False
+Melissa Rycroft,8,5,Percentage,Rank,1,3,-2,True
+Lil' Kim,8,4,Percentage,Rank,1,2,-1,True
+Melissa Rycroft,8,5,Percentage,Rank,5,5,0,False
+Ty Murray,8,4,Percentage,Rank,4,4,0,False
+Melissa Rycroft,8,3,Percentage,Rank,1,2,-1,True
+Michael Irvin,9,13,Percentage,Rank,12,5,7,False
+Joanna Krupa,9,13,Percentage,Rank,1,5,-4,True
+Kathy Ireland,9,9,Percentage,Rank,14,5,9,False
+Tom DeLay,9,10,Percentage,Rank,13,2,11,False
+Aaron Carter,9,11,Percentage,Rank,3,5,-2,False
+Tom DeLay,9,12,Percentage,Rank,13,7,6,False
+Aaron Carter,9,12,Percentage,Rank,2,7,-5,False
+Mya,9,10,Percentage,Rank,1,3,-2,True
+Donny Osmond,9,9,Percentage,Rank,3,12,-9,False
+Chuck Liddell,9,8,Percentage,Rank,11,4,7,False
+Natalie Coughlin,9,7,Percentage,Rank,2,1,1,True
+Michael Irvin,9,12,Percentage,Rank,10,11,-1,False
+Joanna Krupa,9,7,Percentage,Rank,3,10,-7,False
+Mya,9,10,Percentage,Rank,1,4,-3,True
+Melissa Joan Hart,9,7,Percentage,Rank,1,1,0,False
+Louie Vito,9,9,Percentage,Rank,8,4,4,False
+Michael Irvin,9,8,Percentage,Rank,10,9,1,False
+Mya,9,9,Percentage,Rank,2,4,-2,False
+Louie Vito,9,6,Percentage,Rank,9,3,6,False
+Michael Irvin,9,9,Percentage,Rank,7,9,-2,False
+Mya,9,6,Percentage,Rank,2,3,-1,False
+Donny Osmond,9,8,Percentage,Rank,1,3,-2,True
+Michael Irvin,9,8,Percentage,Rank,6,6,0,False
+Joanna Krupa,9,6,Percentage,Rank,1,3,-2,True
+Joanna Krupa,9,4,Percentage,Rank,2,2,0,False
+Mya,9,4,Percentage,Rank,1,2,-1,True
+Mya,9,3,Percentage,Rank,1,1,0,False
+Donny Osmond,9,3,Percentage,Rank,4,1,3,True
+Donny Osmond,9,3,Percentage,Rank,2,2,0,False
+Buzz Aldrin,10,10,Percentage,Rank,8,5,3,False
+Chad Ochocinco,10,6,Percentage,Rank,6,5,1,False
+Nicole Scherzinger,10,9,Percentage,Rank,1,2,-1,True
+Erin Andrews,10,6,Percentage,Rank,3,5,-2,False
+Kate Gosselin,10,8,Percentage,Rank,9,5,4,False
+Evan Lysacek,10,8,Percentage,Rank,1,4,-3,True
+Erin Andrews,10,6,Percentage,Rank,3,4,-1,False
+Kate Gosselin,10,8,Percentage,Rank,9,4,5,False
+Niecy Nash,10,5,Percentage,Rank,7,2,5,False
+Evan Lysacek,10,7,Percentage,Rank,1,2,-1,True
+Nicole Scherzinger,10,5,Percentage,Rank,2,2,0,False
+Kate Gosselin,10,8,Percentage,Rank,8,7,1,False
+Chad Ochocinco,10,5,Percentage,Rank,6,1,5,True
+Nicole Scherzinger,10,6,Percentage,Rank,1,3,-2,True
+Niecy Nash,10,5,Percentage,Rank,6,1,5,True
+Nicole Scherzinger,10,5,Percentage,Rank,1,1,0,False
+Niecy Nash,10,5,Percentage,Rank,4,5,-1,False
+Evan Lysacek,10,4,Percentage,Rank,5,2,3,False
+Chad Ochocinco,10,3,Percentage,Rank,4,2,2,False
+Nicole Scherzinger,10,3,Percentage,Rank,1,2,-1,True
+Kyle Massey,11,9,Percentage,Rank,3,11,-8,False
+Jennifer Grey,11,9,Percentage,Rank,1,1,0,False
+Margaret Cho,11,9,Percentage,Rank,10,1,9,True
+Brandy,11,7,Percentage,Rank,2,1,1,True
+The Situation,11,8,Percentage,Rank,11,6,5,False
+Kyle Massey,11,6,Percentage,Rank,4,9,-5,False
+Jennifer Grey,11,9,Percentage,Rank,1,6,-5,True
+Margaret Cho,11,7,Percentage,Rank,10,6,4,False
+The Situation,11,8,Percentage,Rank,9,4,5,False
+Jennifer Grey,11,6,Percentage,Rank,4,5,-1,False
+Audrina Patridge,11,8,Percentage,Rank,1,5,-4,True
+Bristol Palin,11,8,Percentage,Rank,9,5,4,False
+Jennifer Grey,11,7,Percentage,Rank,1,2,-1,True
+Kurt Warner,11,5,Percentage,Rank,6,2,4,False
+Brandy,11,5,Percentage,Rank,2,2,0,False
+Bristol Palin,11,7,Percentage,Rank,8,2,6,False
+Kyle Massey,11,5,Percentage,Rank,7,5,2,False
+Brandy,11,6,Percentage,Rank,1,2,-1,True
+Bristol Palin,11,7,Percentage,Rank,5,5,0,False
+Kurt Warner,11,6,Percentage,Rank,5,2,3,False
+Brandy,11,5,Percentage,Rank,1,1,0,False
+Audrina Patridge,11,5,Percentage,Rank,7,7,0,False
+Bristol Palin,11,4,Percentage,Rank,3,2,1,False
+Brandy,11,4,Percentage,Rank,2,2,0,False
+Bristol Palin,11,5,Percentage,Rank,5,4,1,False
+Brandy,11,3,Percentage,Rank,2,2,0,False
+Bristol Palin,11,4,Percentage,Rank,4,4,0,False
+Bristol Palin,11,3,Percentage,Rank,3,3,0,False
+Hines Ward,12,9,Percentage,Rank,3,5,-2,False
+Sugar Ray Leonard,12,8,Percentage,Rank,8,2,6,False
+Chris Jericho,12,8,Percentage,Rank,2,2,0,False
+Romeo,12,7,Percentage,Rank,1,1,0,False
+Wendy Williams,12,7,Percentage,Rank,10,5,5,False
+Hines Ward,12,7,Percentage,Rank,1,2,-1,True
+Sugar Ray Leonard,12,6,Percentage,Rank,9,6,3,False
+Petra Nemcova,12,8,Percentage,Rank,2,6,-4,False
+Romeo,12,7,Percentage,Rank,8,2,6,False
+Ralph Macchio,12,5,Percentage,Rank,2,4,-2,False
+Chelsea Kane,12,5,Percentage,Rank,1,1,0,False
+Kirstie Alley,12,5,Percentage,Rank,8,4,4,False
+Hines Ward,12,6,Percentage,Rank,3,7,-4,False
+Kendra Wilkinson,12,8,Percentage,Rank,7,7,0,False
+Ralph Macchio,12,5,Percentage,Rank,6,2,4,False
+Hines Ward,12,6,Percentage,Rank,1,4,-3,True
+Ralph Macchio,12,5,Percentage,Rank,5,2,3,False
+Chelsea Kane,12,5,Percentage,Rank,2,2,0,False
+Romeo,12,4,Percentage,Rank,1,1,0,False
+Ralph Macchio,12,4,Percentage,Rank,2,2,0,False
+Romeo,12,4,Percentage,Rank,4,2,2,False
+Ralph Macchio,12,4,Percentage,Rank,2,4,-2,False
+Chelsea Kane,12,3,Percentage,Rank,3,1,2,True
+Elisabetta Canalis,13,10,Percentage,Rank,11,5,6,False
+J.R. Martinez,13,10,Percentage,Rank,2,5,-3,False
+Chynna Phillips,13,9,Percentage,Rank,1,2,-1,True
+Rob Kardashian,13,7,Percentage,Rank,9,2,7,False
+Elisabetta Canalis,13,7,Percentage,Rank,11,11,0,False
+David Arquette,13,6,Percentage,Rank,9,8,1,False
+Ricki Lake,13,9,Percentage,Rank,1,4,-3,True
+J.R. Martinez,13,7,Percentage,Rank,4,4,0,False
+Kristin Cavallari,13,6,Percentage,Rank,2,2,0,False
+Carson Kressley,13,7,Percentage,Rank,3,4,-1,False
+Chaz Bono,13,10,Percentage,Rank,8,8,0,False
+Ricki Lake,13,8,Percentage,Rank,1,4,-3,True
+Chynna Phillips,13,6,Percentage,Rank,3,4,-1,False
+Kristin Cavallari,13,6,Percentage,Rank,10,10,0,False
+Chaz Bono,13,9,Percentage,Rank,7,7,0,False
+Nancy Grace,13,7,Percentage,Rank,6,7,-1,False
+Ricki Lake,13,7,Percentage,Rank,1,3,-2,True
+J.R. Martinez,13,5,Percentage,Rank,2,3,-1,False
+Carson Kressley,13,8,Percentage,Rank,7,7,0,False
+J.R. Martinez,13,5,Percentage,Rank,1,2,-1,True
+Chaz Bono,13,6,Percentage,Rank,7,4,3,False
+Rob Kardashian,13,5,Percentage,Rank,3,6,-3,False
+Ricki Lake,13,4,Percentage,Rank,1,1,0,False
+J.R. Martinez,13,5,Percentage,Rank,2,2,0,False
+Hope Solo,13,5,Percentage,Rank,6,2,4,False
+Ricki Lake,13,4,Percentage,Rank,1,1,0,False
+Nancy Grace,13,5,Percentage,Rank,5,5,0,False
+J.R. Martinez,13,3,Percentage,Rank,1,2,-1,True
+Rob Kardashian,13,3,Percentage,Rank,4,2,2,False
+Roshon Fegan,14,10,Percentage,Rank,2,4,-2,False
+Melissa Gilbert,14,8,Percentage,Rank,10,4,6,False
+Gladys Knight,14,10,Percentage,Rank,11,4,7,False
+Katherine Jenkins,14,9,Percentage,Rank,1,1,0,False
+William Levy,14,6,Percentage,Rank,2,3,-1,False
+Melissa Gilbert,14,6,Percentage,Rank,6,1,5,True
+Katherine Jenkins,14,9,Percentage,Rank,1,6,-5,True
+Maria Menounos,14,6,Percentage,Rank,3,10,-7,False
+Roshon Fegan,14,6,Percentage,Rank,3,4,-1,False
+Donald Driver,14,8,Percentage,Rank,1,4,-3,True
+Gladys Knight,14,9,Percentage,Rank,8,9,-1,False
+William Levy,14,6,Percentage,Rank,1,1,0,False
+Melissa Gilbert,14,7,Percentage,Rank,8,3,5,False
+Gladys Knight,14,5,Percentage,Rank,7,3,4,False
+Katherine Jenkins,14,7,Percentage,Rank,2,3,-1,False
+Roshon Fegan,14,6,Percentage,Rank,7,3,4,False
+Melissa Gilbert,14,6,Percentage,Rank,2,6,-4,False
+Maria Menounos,14,5,Percentage,Rank,1,2,-1,True
+Roshon Fegan,14,4,Percentage,Rank,5,5,0,False
+Maria Menounos,14,4,Percentage,Rank,1,3,-2,True
+Katherine Jenkins,14,3,Percentage,Rank,2,1,1,True
+Maria Menounos,14,3,Percentage,Rank,4,1,3,True
+Gilles Marini,15,9,Percentage,Rank,2,5,-3,False
+Kirstie Alley,15,11,Percentage,Rank,12,5,7,False
+Emmitt Smith,15,11,Percentage,Rank,1,5,-4,True
+Bristol Palin,15,9,Percentage,Rank,11,5,6,False
+Gilles Marini,15,8,Percentage,Rank,2,2,0,False
+Sabrina Bryan,15,10,Percentage,Rank,1,2,-1,True
+Kirstie Alley,15,9,Percentage,Rank,11,9,2,False
+Kelly Monaco,15,7,Percentage,Rank,7,9,-2,False
+Bristol Palin,15,11,Percentage,Rank,9,9,0,False
+Kirstie Alley,15,6,Percentage,Rank,9,8,1,False
+Kelly Monaco,15,8,Percentage,Rank,4,4,0,False
+Emmitt Smith,15,6,Percentage,Rank,3,4,-1,False
+Helio Castroneves,15,7,Percentage,Rank,10,10,0,False
+Bristol Palin,15,10,Percentage,Rank,8,8,0,False
+Melissa Rycroft,15,6,Percentage,Rank,1,1,0,False
+Gilles Marini,15,7,Percentage,Rank,2,4,-2,False
+Kirstie Alley,15,8,Percentage,Rank,8,7,1,False
+Apolo Anton Ohno,15,5,Percentage,Rank,6,4,2,False
+Shawn Johnson,15,6,Percentage,Rank,1,1,0,False
+Sabrina Bryan,15,7,Percentage,Rank,8,3,5,False
+Kelly Monaco,15,5,Percentage,Rank,3,3,0,False
+Apolo Anton Ohno,15,6,Percentage,Rank,6,1,5,True
+Emmitt Smith,15,7,Percentage,Rank,1,3,-2,True
+Gilles Marini,15,5,Percentage,Rank,6,6,0,False
+Kelly Monaco,15,4,Percentage,Rank,1,2,-1,True
+Shawn Johnson,15,4,Percentage,Rank,5,4,1,False
+Melissa Rycroft,15,4,Percentage,Rank,2,2,0,False
+Kelly Monaco,15,3,Percentage,Rank,2,3,-1,False
+Zendaya,16,10,Percentage,Rank,2,7,-5,False
+D. L. Hughley,16,10,Percentage,Rank,11,7,4,False
+Kellie Pickler,16,8,Percentage,Rank,1,1,0,False
+Zendaya,16,9,Percentage,Rank,2,6,-4,False
+Jacoby Jones,16,8,Percentage,Rank,1,2,-1,True
+D. L. Hughley,16,9,Percentage,Rank,10,6,4,False
+Andy Dick,16,7,Percentage,Rank,9,6,3,False
+Victor Ortiz,16,8,Percentage,Rank,9,4,5,False
+Alexandra Raisman,16,6,Percentage,Rank,1,1,0,False
+Kellie Pickler,16,7,Percentage,Rank,3,8,-5,False
+Sean Lowe,16,6,Percentage,Rank,8,4,4,False
+Zendaya,16,7,Percentage,Rank,1,2,-1,True
+Andy Dick,16,7,Percentage,Rank,8,2,6,False
+Kellie Pickler,16,5,Percentage,Rank,2,2,0,False
+Andy Dick,16,6,Percentage,Rank,7,3,4,False
+Kellie Pickler,16,6,Percentage,Rank,1,3,-2,True
+Alexandra Raisman,16,5,Percentage,Rank,1,1,0,False
+Sean Lowe,16,5,Percentage,Rank,6,1,5,True
+Ingo Rademacher,16,4,Percentage,Rank,5,2,3,False
+Zendaya,16,4,Percentage,Rank,1,2,-1,True
+Zendaya,16,3,Percentage,Rank,4,2,2,False
+Alexandra Raisman,16,3,Percentage,Rank,2,2,0,False
+Valerie Harper,17,8,Percentage,Rank,10,5,5,False
+Corbin Bleu,17,8,Percentage,Rank,1,2,-1,True
+Christina Milian,17,9,Percentage,Rank,3,8,-5,False
+Bill Nye,17,11,Percentage,Rank,11,8,3,False
+Valerie Harper,17,9,Percentage,Rank,10,6,4,False
+Brant Daugherty,17,9,Percentage,Rank,1,6,-5,True
+Corbin Bleu,17,6,Percentage,Rank,3,4,-1,False
+Jack Osbourne,17,7,Percentage,Rank,9,6,3,False
+Brant Daugherty,17,7,Percentage,Rank,8,4,4,False
+Elizabeth Berkley Lauren,17,7,Percentage,Rank,2,4,-2,False
+Corbin Bleu,17,6,Percentage,Rank,1,2,-1,True
+Amber Riley,17,8,Percentage,Rank,3,7,-4,False
+Bill Engvall,17,6,Percentage,Rank,9,7,2,False
+Leah Remini,17,8,Percentage,Rank,7,5,2,False
+Corbin Bleu,17,7,Percentage,Rank,1,2,-1,True
+Bill Engvall,17,6,Percentage,Rank,8,5,3,False
+Christina Milian,17,8,Percentage,Rank,9,5,4,False
+Leah Remini,17,5,Percentage,Rank,4,6,-2,False
+Corbin Bleu,17,6,Percentage,Rank,3,3,0,False
+Amber Riley,17,5,Percentage,Rank,2,1,1,True
+Bill Engvall,17,7,Percentage,Rank,5,6,-1,False
+Elizabeth Berkley Lauren,17,4,Percentage,Rank,4,5,-1,False
+Corbin Bleu,17,4,Percentage,Rank,1,1,0,False
+Bill Engvall,17,6,Percentage,Rank,6,5,1,False
+Jack Osbourne,17,5,Percentage,Rank,2,3,-1,False
+Elizabeth Berkley Lauren,17,4,Percentage,Rank,6,6,0,False
+Corbin Bleu,17,4,Percentage,Rank,1,1,0,False
+Bill Engvall,17,5,Percentage,Rank,4,3,1,False
+Amber Riley,17,3,Percentage,Rank,1,1,0,False
+Bill Engvall,17,4,Percentage,Rank,3,4,-1,False
+Billy Dee Williams,18,11,Percentage,Rank,11,10,1,False
+Candace Cameron Bure,18,8,Percentage,Rank,2,5,-3,False
+Sean Avery,18,8,Percentage,Rank,10,5,5,False
+Charlie White,18,10,Percentage,Rank,1,5,-4,True
+James Maslow,18,8,Percentage,Rank,3,6,-3,False
+Meryl Davis,18,7,Percentage,Rank,2,3,-1,False
+NeNe Leakes,18,6,Percentage,Rank,6,2,4,False
+Danica McKellar,18,5,Percentage,Rank,2,3,-1,False
+James Maslow,18,7,Percentage,Rank,1,3,-2,True
+Candace Cameron Bure,18,5,Percentage,Rank,7,3,4,False
+Drew Carey,18,8,Percentage,Rank,8,8,0,False
+Candace Cameron Bure,18,6,Percentage,Rank,6,2,4,False
+Meryl Davis,18,6,Percentage,Rank,1,2,-1,True
+James Maslow,18,5,Percentage,Rank,6,1,5,True
+Meryl Davis,18,5,Percentage,Rank,1,1,0,False
+Amy Purdy,18,4,Percentage,Rank,2,3,-1,False
+Candace Cameron Bure,18,4,Percentage,Rank,4,4,0,False
+Meryl Davis,18,3,Percentage,Rank,2,1,1,True
+Antonio Sabato Jr.,19,8,Percentage,Rank,10,3,7,False
+Lea Thompson,19,8,Percentage,Rank,4,9,-5,False
+Alfonso Ribeiro,19,11,Percentage,Rank,1,5,-4,True
+Betsey Johnson,19,12,Percentage,Rank,12,9,3,False
+Michael Waltrip,19,7,Percentage,Rank,11,5,6,False
+Sadie Robertson,19,7,Percentage,Rank,2,2,0,False
+Lea Thompson,19,10,Percentage,Rank,1,6,-5,True
+Michael Waltrip,19,11,Percentage,Rank,5,9,-4,False
+Bethany Mota,19,7,Percentage,Rank,3,9,-6,False
+Janel Parrish,19,8,Percentage,Rank,1,3,-2,True
+Betsey Johnson,19,6,Percentage,Rank,8,3,5,False
+Michael Waltrip,19,9,Percentage,Rank,10,5,5,False
+Bethany Mota,19,9,Percentage,Rank,2,5,-3,False
+Jonathan Bennett,19,9,Percentage,Rank,6,6,0,False
+Alfonso Ribeiro,19,8,Percentage,Rank,1,3,-2,True
+Michael Waltrip,19,7,Percentage,Rank,8,6,2,False
+Antonio Sabato Jr.,19,6,Percentage,Rank,6,7,-1,False
+Alfonso Ribeiro,19,7,Percentage,Rank,1,1,0,False
+Tommy Chong,19,7,Percentage,Rank,5,1,4,True
+Bethany Mota,19,5,Percentage,Rank,2,1,1,True
+Michael Waltrip,19,7,Percentage,Rank,7,6,1,False
+Bethany Mota,19,6,Percentage,Rank,1,2,-1,True
+Janel Parrish,19,5,Percentage,Rank,1,2,-1,True
+Tommy Chong,19,5,Percentage,Rank,6,2,4,False
+Janel Parrish,19,4,Percentage,Rank,2,2,0,False
+Tommy Chong,19,5,Percentage,Rank,5,5,0,False
+Sadie Robertson,19,3,Percentage,Rank,3,3,0,False
+Willow Shields,20,7,Percentage,Rank,3,3,0,False
+Rumer Willis,20,8,Percentage,Rank,4,5,-1,False
+Nastia Liukin,20,10,Percentage,Rank,1,5,-4,True
+Charlotte McKinney,20,9,Percentage,Rank,7,8,-1,False
+Noah Galloway,20,7,Percentage,Rank,10,8,2,False
+Redfoo,20,7,Percentage,Rank,12,12,0,False
+Chris Soules,20,11,Percentage,Rank,6,8,-2,False
+Riker Lynch,20,9,Percentage,Rank,2,3,-1,False
+Nastia Liukin,20,8,Percentage,Rank,1,1,0,False
+Michael Sam,20,7,Percentage,Rank,9,3,6,False
+Patti LaBelle,20,9,Percentage,Rank,10,3,7,False
+Suzanne Somers,20,7,Percentage,Rank,8,7,1,False
+Willow Shields,20,8,Percentage,Rank,1,3,-2,True
+Nastia Liukin,20,6,Percentage,Rank,2,3,-1,False
+Chris Soules,20,9,Percentage,Rank,7,7,0,False
+Riker Lynch,20,6,Percentage,Rank,3,6,-3,False
+Rumer Willis,20,6,Percentage,Rank,1,1,0,False
+Robert Herjavec,20,8,Percentage,Rank,7,6,1,False
+Patti LaBelle,20,5,Percentage,Rank,5,3,2,False
+Riker Lynch,20,6,Percentage,Rank,1,2,-1,True
+Robert Herjavec,20,7,Percentage,Rank,4,7,-3,False
+Willow Shields,20,5,Percentage,Rank,7,7,0,False
+Nastia Liukin,20,5,Percentage,Rank,2,1,1,True
+Robert Herjavec,20,4,Percentage,Rank,6,4,2,False
+Chris Soules,20,5,Percentage,Rank,3,1,2,True
+Noah Galloway,20,4,Percentage,Rank,4,4,0,False
+Nastia Liukin,20,3,Percentage,Rank,4,2,2,False
+Noah Galloway,20,3,Percentage,Rank,3,2,1,False
+Gary Busey,21,11,Percentage,Rank,8,8,0,False
+Tamar Braxton,21,9,Percentage,Rank,5,6,-1,False
+Paula Deen,21,7,Percentage,Rank,7,6,1,False
+Alexa PenaVega,21,6,Percentage,Rank,8,4,4,False
+Tamar Braxton,21,6,Percentage,Rank,4,4,0,False
+Paula Deen,21,8,Percentage,Rank,9,4,5,False
+Alexa PenaVega,21,5,Percentage,Rank,8,5,3,False
+Alek Skarlatos,21,6,Percentage,Rank,7,2,5,False
+Andy Grammer,21,5,Percentage,Rank,1,1,0,False
+Tamar Braxton,21,6,Percentage,Rank,2,2,0,False
+Bindi Irwin,21,7,Percentage,Rank,3,5,-2,False
+Alek Skarlatos,21,5,Percentage,Rank,7,8,-1,False
+Tamar Braxton,21,5,Percentage,Rank,1,1,0,False
+Hayes Grier,21,6,Percentage,Rank,8,7,1,False
+Bindi Irwin,21,6,Percentage,Rank,3,3,0,False
+Alek Skarlatos,21,5,Percentage,Rank,6,2,4,False
+Nick Carter,21,5,Percentage,Rank,1,2,-1,True
+Alexa PenaVega,21,5,Percentage,Rank,5,5,0,False
+Alek Skarlatos,21,4,Percentage,Rank,1,2,-1,True
+Mischa Barton,22,10,Percentage,Rank,11,8,3,False
+Jodie Sweetin,22,8,Percentage,Rank,4,11,-7,False
+Antonio Brown,22,7,Percentage,Rank,9,4,5,False
+Paige VanZant,22,9,Percentage,Rank,2,4,-2,False
+Wanya Morris,22,8,Percentage,Rank,1,2,-1,True
+Von Miller,22,7,Percentage,Rank,8,1,7,True
+Antonio Brown,22,6,Percentage,Rank,9,2,7,False
+Nyle DiMarco,22,9,Percentage,Rank,1,5,-4,True
+Wanya Morris,22,7,Percentage,Rank,2,5,-3,False
+Jodie Sweetin,22,7,Percentage,Rank,8,8,0,False
+Doug Flutie,22,9,Percentage,Rank,9,8,1,False
+Paige VanZant,22,7,Percentage,Rank,1,1,0,False
+Ginger Zee,22,8,Percentage,Rank,2,4,-2,False
+Kim Fields,22,5,Percentage,Rank,6,1,5,True
+Paige VanZant,22,5,Percentage,Rank,2,4,-2,False
+Wanya Morris,22,7,Percentage,Rank,1,4,-3,True
+Jodie Sweetin,22,6,Percentage,Rank,6,6,0,False
+Nyle DiMarco,22,5,Percentage,Rank,5,4,1,False
+Jodie Sweetin,22,5,Percentage,Rank,6,2,4,False
+Ginger Zee,22,4,Percentage,Rank,5,1,4,True
+Wanya Morris,22,5,Percentage,Rank,4,2,2,False
+Wanya Morris,22,4,Percentage,Rank,4,3,1,False
+Ryan Lochte,23,7,Percentage,Rank,12,6,6,False
+Laurie Hernandez,23,7,Percentage,Rank,1,1,0,False
+Amber Rose,23,8,Percentage,Rank,10,2,8,False
+Rick Perry,23,12,Percentage,Rank,11,10,1,False
+James Hinchcliffe,23,8,Percentage,Rank,5,12,-7,False
+Jana Kramer,23,7,Percentage,Rank,4,11,-7,False
+Terra Jole,23,8,Percentage,Rank,2,2,0,False
+Calvin Johnson Jr.,23,8,Percentage,Rank,1,1,0,False
+Laurie Hernandez,23,9,Percentage,Rank,2,9,-7,False
+Vanilla Ice,23,10,Percentage,Rank,10,6,4,False
+Marilu Henner,23,9,Percentage,Rank,5,7,-2,False
+Ryan Lochte,23,7,Percentage,Rank,7,7,0,False
+Laurie Hernandez,23,8,Percentage,Rank,1,3,-2,True
+James Hinchcliffe,23,6,Percentage,Rank,2,3,-1,False
+Ryan Lochte,23,6,Percentage,Rank,7,1,6,True
+Jana Kramer,23,7,Percentage,Rank,1,4,-3,True
+Terra Jole,23,5,Percentage,Rank,8,4,4,False
+Marilu Henner,23,7,Percentage,Rank,7,7,0,False
+Calvin Johnson Jr.,23,5,Percentage,Rank,1,2,-1,True
+James Hinchcliffe,23,6,Percentage,Rank,2,4,-2,False
+Marilu Henner,23,6,Percentage,Rank,5,5,0,False
+James Hinchcliffe,23,5,Percentage,Rank,1,2,-1,True
+Terra Jole,23,4,Percentage,Rank,6,5,1,False
+Laurie Hernandez,23,4,Percentage,Rank,2,2,0,False
+James Hinchcliffe,23,4,Percentage,Rank,5,2,3,False
+Calvin Johnson Jr.,23,4,Percentage,Rank,2,2,0,False
+Laurie Hernandez,23,3,Percentage,Rank,3,1,2,True
+Terra Jole,23,4,Percentage,Rank,5,2,3,False
+Charo,24,7,Percentage,Rank,9,3,6,False
+Mr. T,24,10,Percentage,Rank,11,5,6,False
+Heather Morris,24,7,Percentage,Rank,3,11,-8,False
+Rashad Jennings,24,10,Percentage,Rank,2,5,-3,False
+Normani,24,8,Percentage,Rank,1,1,0,False
+Mr. T,24,8,Percentage,Rank,9,4,5,False
+Bonner Bolton,24,7,Percentage,Rank,10,6,4,False
+Normani,24,7,Percentage,Rank,1,2,-1,True
+Rashad Jennings,24,8,Percentage,Rank,1,4,-3,True
+Erika Jayne,24,6,Percentage,Rank,9,4,5,False
+Nick Viall,24,7,Percentage,Rank,8,1,7,True
+Bonner Bolton,24,6,Percentage,Rank,7,6,1,False
+Simone Biles,24,6,Percentage,Rank,2,6,-4,False
+David Ross,24,8,Percentage,Rank,8,6,2,False
+Normani,24,6,Percentage,Rank,1,1,0,False
+Heather Morris,24,7,Percentage,Rank,8,2,6,False
+Normani,24,5,Percentage,Rank,4,2,2,False
+Nick Viall,24,7,Percentage,Rank,3,2,1,False
+Bonner Bolton,24,5,Percentage,Rank,5,5,0,False
+David Ross,24,5,Percentage,Rank,2,4,-2,False
+Normani,24,4,Percentage,Rank,1,2,-1,True
+David Ross,24,3,Percentage,Rank,4,1,3,True
+Normani,24,3,Percentage,Rank,1,1,0,False
+Simone Biles,24,3,Percentage,Rank,4,1,3,True
+David Ross,24,3,Percentage,Rank,3,1,2,True
+Frankie Muniz,25,9,Percentage,Rank,1,1,0,False
+Jordan Fisher,25,10,Percentage,Rank,2,3,-1,False
+Derek Fisher,25,10,Percentage,Rank,7,3,4,False
+Nick Lachey,25,9,Percentage,Rank,8,10,-2,False
+Jordan Fisher,25,9,Percentage,Rank,1,6,-5,True
+Victoria Arlen,25,7,Percentage,Rank,2,6,-4,False
+Nick Lachey,25,10,Percentage,Rank,9,10,-1,False
+Frankie Muniz,25,6,Percentage,Rank,2,3,-1,False
+Jordan Fisher,25,8,Percentage,Rank,1,3,-2,True
+Nick Lachey,25,9,Percentage,Rank,6,9,-3,False
+Vanessa Lachey,25,6,Percentage,Rank,9,3,6,False
+Jordan Fisher,25,5,Percentage,Rank,2,3,-1,False
+Lindsey Stirling,25,7,Percentage,Rank,1,3,-2,True
+Drew Scott,25,7,Percentage,Rank,8,3,5,False
+Frankie Muniz,25,5,Percentage,Rank,1,2,-1,True
+Terrell Owens,25,6,Percentage,Rank,6,5,1,False
+Jordan Fisher,25,4,Percentage,Rank,1,1,0,False
+Drew Scott,25,5,Percentage,Rank,4,4,0,False
+Jordan Fisher,25,3,Percentage,Rank,4,1,3,True
+Drew Scott,25,4,Percentage,Rank,1,3,-2,True
+Kareem Abdul-Jabbar,26,9,Percentage,Rank,5,8,-3,False
+Josh Norman,26,7,Percentage,Rank,2,4,-2,False
+Arike Ogunbowale,26,5,Percentage,Rank,7,7,0,False
+Jennie Finch Daigle,26,5,Percentage,Rank,3,2,1,False
+Mirai Nagasu,26,5,Percentage,Rank,2,2,0,False
+Juan Pablo Di Pace,27,7,Percentage,Rank,4,7,-3,False
+Danelle Umstead,27,7,Percentage,Rank,9,1,8,True
+DeMarcus Ware,27,10,Percentage,Rank,1,3,-2,True
+Tinashe,27,11,Percentage,Rank,2,7,-5,False
+Joe Amabile,27,12,Percentage,Rank,10,12,-2,False
+Juan Pablo Di Pace,27,10,Percentage,Rank,3,3,0,False
+Milo Manheim,27,9,Percentage,Rank,2,2,0,False
+Bobby Bones,27,8,Percentage,Rank,9,3,6,False
+Tinashe,27,7,Percentage,Rank,1,1,0,False
+Joe Amabile,27,11,Percentage,Rank,10,10,0,False
+Juan Pablo Di Pace,27,7,Percentage,Rank,1,2,-1,True
+Evanna Lynch,27,8,Percentage,Rank,4,7,-3,False
+John Schneider,27,8,Percentage,Rank,8,7,1,False
+Joe Amabile,27,10,Percentage,Rank,10,7,3,False
+Milo Manheim,27,8,Percentage,Rank,1,1,0,False
+Mary Lou Retton,27,6,Percentage,Rank,6,1,5,True
+Bobby Bones,27,7,Percentage,Rank,3,4,-1,False
+Tinashe,27,8,Percentage,Rank,10,10,0,False
+Joe Amabile,27,9,Percentage,Rank,7,4,3,False
+Juan Pablo Di Pace,27,5,Percentage,Rank,1,1,0,False
+John Schneider,27,8,Percentage,Rank,7,6,1,False
+Milo Manheim,27,7,Percentage,Rank,2,2,0,False
+Joe Amabile,27,5,Percentage,Rank,6,2,4,False
+Evanna Lynch,27,5,Percentage,Rank,4,3,1,False
+Joe Amabile,27,7,Percentage,Rank,3,5,-2,False
+Juan Pablo Di Pace,27,5,Percentage,Rank,5,4,1,False
+Bobby Bones,27,5,Percentage,Rank,1,4,-3,True
+Lamar Odom,28,11,Rank,Percentage,10,10,0,False
+Sean Spicer,28,7,Rank,Percentage,5,5,0,False
+Hannah Brown,28,9,Rank,Percentage,5,1,4,True
+Kate Flannery,28,7,Rank,Percentage,3,8,-5,False
+Kel Mitchell,28,8,Rank,Percentage,6,4,2,False
+Sean Spicer,28,7,Rank,Percentage,9,9,0,False
+Lauren Alaina,28,6,Rank,Percentage,2,2,0,False
+Hannah Brown,28,7,Rank,Percentage,3,3,0,False
+Kate Flannery,28,6,Rank,Percentage,1,7,-6,True
+James Van Der Beek,28,7,Rank,Percentage,2,8,-6,False
+Sailor Brinkley-Cook,28,8,Rank,Percentage,6,9,-3,False
+Sean Spicer,28,7,Rank,Percentage,9,3,6,False
+Hannah Brown,28,7,Rank,Percentage,2,1,1,True
+Kate Flannery,28,5,Rank,Percentage,6,3,3,False
+James Van Der Beek,28,5,Rank,Percentage,2,5,-3,False
+Sean Spicer,28,7,Rank,Percentage,6,7,-1,False
+Lauren Alaina,28,6,Rank,Percentage,3,6,-3,False
+James Van Der Beek,28,5,Rank,Percentage,2,2,0,False
+Sean Spicer,28,4,Rank,Percentage,6,6,0,False
+Lauren Alaina,28,5,Rank,Percentage,2,5,-3,False
+Ally Brooke,28,4,Rank,Percentage,2,2,0,False
+Ally Brooke,28,3,Rank,Percentage,2,3,-1,False
+Skai Jackson,29,11,Rank,Percentage,14,14,0,False
+Justina Machado,29,12,Rank,Percentage,13,3,10,False
+Nev Schulman,29,11,Rank,Percentage,9,2,7,False
+Kaitlyn Bristowe,29,11,Rank,Percentage,4,1,3,True
+Carole Baskin,29,10,Rank,Percentage,7,13,-6,False
+Monica Aldama,29,11,Rank,Percentage,4,12,-8,False
+Anne Heche,29,12,Rank,Percentage,8,13,-5,False
+Chrishell Stause,29,9,Rank,Percentage,13,6,7,False
+Skai Jackson,29,9,Rank,Percentage,3,11,-8,False
+Johnny Weir,29,10,Rank,Percentage,1,1,0,False
+Nev Schulman,29,11,Rank,Percentage,3,2,1,False
+Nelly,29,8,Rank,Percentage,8,12,-4,False
+Jesse Metcalfe,29,7,Rank,Percentage,8,11,-3,False
+Skai Jackson,29,11,Rank,Percentage,8,1,7,True
+Nelly,29,9,Rank,Percentage,4,10,-6,False
+Kaitlyn Bristowe,29,9,Rank,Percentage,8,2,6,False
+Monica Aldama,29,7,Rank,Percentage,8,7,1,False
+Chrishell Stause,29,10,Rank,Percentage,6,11,-5,False
+Veron Davis,29,8,Rank,Percentage,6,10,-4,False
+Johnny Weir,29,10,Rank,Percentage,6,1,5,True
+Kaitlyn Bristowe,29,8,Rank,Percentage,6,2,4,False
+Skai Jackson,29,10,Rank,Percentage,10,10,0,False
+Justina Machado,29,7,Rank,Percentage,2,2,0,False
+Johnny Weir,29,7,Rank,Percentage,5,9,-4,False
+AJ McLean,29,6,Rank,Percentage,1,1,0,False
+Kaitlyn Bristowe,29,9,Rank,Percentage,5,4,1,False
+Monica Aldama,29,8,Rank,Percentage,3,3,0,False
+Nev Schulman,29,7,Rank,Percentage,5,2,3,False
+Kaitlyn Bristowe,29,8,Rank,Percentage,8,1,7,True
+Johnny Weir,29,6,Rank,Percentage,4,6,-2,False
+Nev Schulman,29,5,Rank,Percentage,1,4,-3,True
+Nelly,29,7,Rank,Percentage,6,7,-1,False
+Justina Machado,29,4,Rank,Percentage,1,5,-4,True
+Johnny Weir,29,5,Rank,Percentage,4,4,0,False
+Nelly,29,5,Rank,Percentage,6,6,0,False
+Kaitlyn Bristowe,29,4,Rank,Percentage,1,1,0,False
+Nelly,29,5,Rank,Percentage,4,1,3,True
+Brian Austin Green,30,11,Rank,Percentage,6,13,-7,False
+Matt James,30,13,Rank,Percentage,6,14,-8,False
+Melanie C,30,9,Rank,Percentage,6,3,3,False
+JoJo Siwa,30,11,Rank,Percentage,6,2,4,False
+Amanda Kloots,30,13,Rank,Percentage,6,1,5,True
+Brian Austin Green,30,9,Rank,Percentage,10,12,-2,False
+Melora Hardin,30,9,Rank,Percentage,13,4,9,False
+Iman Shumpert,30,10,Rank,Percentage,6,11,-5,False
+Cody Rigsby,30,13,Rank,Percentage,10,13,-3,False
+Olivia Jade,30,9,Rank,Percentage,1,1,0,False
+JoJo Siwa,30,11,Rank,Percentage,3,3,0,False
+Amanda Kloots,30,10,Rank,Percentage,2,2,0,False
+Melora Hardin,30,8,Rank,Percentage,1,2,-1,True
+Cody Rigsby,30,10,Rank,Percentage,4,1,3,True
+Olivia Jade,30,8,Rank,Percentage,4,5,-1,False
+JoJo Siwa,30,9,Rank,Percentage,11,6,5,False
+Kenya Moore,30,8,Rank,Percentage,4,3,1,False
+"Mike ""The Miz"" Mizanin",30,7,Rank,Percentage,4,8,-4,False
+Iman Shumpert,30,10,Rank,Percentage,8,10,-2,False
+Cody Rigsby,30,6,Rank,Percentage,8,9,-1,False
+Melanie C,30,8,Rank,Percentage,11,11,0,False
+JoJo Siwa,30,9,Rank,Percentage,4,2,2,False
+Amanda Kloots,30,7,Rank,Percentage,4,1,3,True
+Melora Hardin,30,7,Rank,Percentage,3,8,-5,False
+"Mike ""The Miz"" Mizanin",30,6,Rank,Percentage,6,9,-3,False
+Iman Shumpert,30,8,Rank,Percentage,6,3,3,False
+JoJo Siwa,30,7,Rank,Percentage,3,1,2,True
+Olivia Jade,30,7,Rank,Percentage,4,1,3,True
+JoJo Siwa,30,5,Rank,Percentage,4,2,2,False
+Amanda Kloots,30,5,Rank,Percentage,1,5,-4,True
+Melora Hardin,30,5,Rank,Percentage,3,6,-3,False
+Iman Shumpert,30,6,Rank,Percentage,6,1,5,True
+Cody Rigsby,30,5,Rank,Percentage,4,1,3,True
+Selma Blair,31,11,Rank,Percentage,11,4,7,False
+Wayne Brady,31,9,Rank,Percentage,1,2,-1,True
+Sam Champion,31,9,Rank,Percentage,5,13,-8,False
+Charli D'Amelio,31,11,Rank,Percentage,1,1,0,False
+Teresa Giudice,31,10,Rank,Percentage,4,12,-8,False
+Vinny Guadagnino,31,15,Rank,Percentage,11,15,-4,False
+Shangela,31,12,Rank,Percentage,14,5,9,False
+Cheryl Ladd,31,14,Rank,Percentage,13,14,-1,False
+Joseph Baena,31,11,Rank,Percentage,7,13,-6,False
+Wayne Brady,31,12,Rank,Percentage,4,2,2,False
+Jessie James Decker,31,9,Rank,Percentage,7,12,-5,False
+Charli D'Amelio,31,11,Rank,Percentage,1,1,0,False
+Gabby Windey,31,13,Rank,Percentage,7,3,4,False
+Wayne Brady,31,11,Rank,Percentage,3,3,0,False
+Sam Champion,31,10,Rank,Percentage,7,12,-5,False
+Jessie James Decker,31,8,Rank,Percentage,7,10,-3,False
+Charli D'Amelio,31,10,Rank,Percentage,2,2,0,False
+Vinny Guadagnino,31,13,Rank,Percentage,12,13,-1,False
+Gabby Windey,31,9,Rank,Percentage,1,1,0,False
+Joseph Baena,31,9,Rank,Percentage,5,11,-6,False
+Trevor Donovan,31,8,Rank,Percentage,11,12,-1,False
+Wayne Brady,31,10,Rank,Percentage,3,2,1,False
+Charli D'Amelio,31,11,Rank,Percentage,5,3,2,False
+Vinny Guadagnino,31,8,Rank,Percentage,2,9,-7,False
+Gabby Windey,31,7,Rank,Percentage,1,1,0,False
+Selma Blair,31,8,Rank,Percentage,11,12,-1,False
+Daniel Durant,31,10,Rank,Percentage,5,1,4,True
+Charli D'Amelio,31,8,Rank,Percentage,1,8,-7,True
+Vinny Guadagnino,31,10,Rank,Percentage,10,2,8,False
+Gabby Windey,31,8,Rank,Percentage,5,10,-5,False
+Charli D'Amelio,31,8,Rank,Percentage,4,1,3,True
+Vinny Guadagnino,31,9,Rank,Percentage,8,9,-1,False
+Gabby Windey,31,6,Rank,Percentage,4,3,1,False
+Trevor Donovan,31,6,Rank,Percentage,2,2,0,False
+Charli D'Amelio,31,7,Rank,Percentage,4,3,1,False
+Vinny Guadagnino,31,7,Rank,Percentage,8,8,0,False
+Gabby Windey,31,5,Rank,Percentage,1,1,0,False
+Charli D'Amelio,31,5,Rank,Percentage,3,5,-2,False
+Tyson Beckford,32,11,Rank,Percentage,5,12,-7,False
+Jason Mraz,32,11,Rank,Percentage,9,3,6,False
+Harry Jowsey,32,10,Rank,Percentage,6,13,-7,False
+Charity Lawson,32,9,Rank,Percentage,1,1,0,False
+Barry Williams,32,8,Rank,Percentage,2,9,-7,False
+Xochitl Gomez,32,11,Rank,Percentage,5,2,3,False
+Jason Mraz,32,8,Rank,Percentage,1,1,0,False
+Lele Pons,32,7,Rank,Percentage,5,3,2,False
+Harry Jowsey,32,7,Rank,Percentage,5,10,-5,False
+Mauricio Umansky,32,12,Rank,Percentage,9,12,-3,False
+Charity Lawson,32,8,Rank,Percentage,9,4,5,False
+Xochitl Gomez,32,7,Rank,Percentage,11,4,7,False
+Adrian Peterson,32,10,Rank,Percentage,3,11,-8,False
+Jason Mraz,32,7,Rank,Percentage,1,1,0,False
+Mauricio Umansky,32,8,Rank,Percentage,3,8,-5,False
+Ariana Madix,32,10,Rank,Percentage,3,2,1,False
+Barry Williams,32,8,Rank,Percentage,9,10,-1,False
+Alyson Hannigan,32,9,Rank,Percentage,3,9,-6,False
+Xochitl Gomez,32,9,Rank,Percentage,3,1,2,True
+Mauricio Umansky,32,6,Rank,Percentage,9,8,1,False
+Ariana Madix,32,7,Rank,Percentage,3,2,1,False
+Alyson Hannigan,32,7,Rank,Percentage,8,8,0,False
+Xochitl Gomez,32,7,Rank,Percentage,3,1,2,True
+Harry Jowsey,32,9,Rank,Percentage,8,9,-1,False
+Charity Lawson,32,8,Rank,Percentage,5,3,2,False
+Alyson Hannigan,32,6,Rank,Percentage,6,4,2,False
+Xochitl Gomez,32,7,Rank,Percentage,1,1,0,False
+Harry Jowsey,32,8,Rank,Percentage,6,8,-2,False
+Ariana Madix,32,5,Rank,Percentage,1,2,-1,True
+Barry Williams,32,5,Rank,Percentage,4,4,0,False
+Xochitl Gomez,32,6,Rank,Percentage,3,7,-4,False
+Lele Pons,32,5,Rank,Percentage,8,8,0,False
+Harry Jowsey,32,7,Rank,Percentage,4,1,3,True
+Ariana Madix,32,5,Rank,Percentage,1,5,-4,True
+Harry Jowsey,32,5,Rank,Percentage,5,6,-1,False
+Ariana Madix,32,5,Rank,Percentage,2,2,0,False
+Alyson Hannigan,32,4,Rank,Percentage,1,5,-4,True
+Jason Mraz,32,4,Rank,Percentage,1,1,0,False
+Eric Roberts,33,11,Rank,Percentage,9,9,0,False
+Reginald VelJohnson,33,10,Rank,Percentage,11,11,0,False
+Chandler Kinney,33,8,Rank,Percentage,1,1,0,False
+Stephen Nedoroscik,33,8,Rank,Percentage,5,8,-3,False
+Joey Graziadei,33,9,Rank,Percentage,9,10,-1,False
+Chandler Kinney,33,6,Rank,Percentage,3,3,0,False
+Dwight Howard ,33,8,Rank,Percentage,3,1,2,True
+Joey Graziadei,33,8,Rank,Percentage,3,2,1,False
+Dwight Howard ,33,8,Rank,Percentage,8,8,0,False
+Danny Amendola,33,6,Rank,Percentage,3,1,2,True
+Brooks Nader,33,5,Rank,Percentage,9,9,0,False
+Joey Graziadei,33,7,Rank,Percentage,5,2,3,False
+Chandler Kinney,33,6,Rank,Percentage,4,7,-3,False
+Stephen Nedoroscik,33,5,Rank,Percentage,1,4,-3,True
+Chandler Kinney,33,4,Rank,Percentage,1,2,-1,True
+Stephen Nedoroscik,33,4,Rank,Percentage,1,4,-3,True
+Ilona Maher,33,5,Rank,Percentage,6,6,0,False
+Jenn Tran,33,4,Rank,Percentage,7,7,0,False
+Joey Graziadei,33,5,Rank,Percentage,3,3,0,False
+Chandler Kinney,33,4,Rank,Percentage,1,1,0,False
+Danny Amendola,33,4,Rank,Percentage,1,3,-2,True
+Jordan Chiles,34,9,Rank,Percentage,3,2,1,False
+Andy Richter,34,12,Rank,Percentage,11,10,1,False
+Robert Irwin,34,10,Rank,Percentage,5,3,2,False
+Scott Hoying,34,9,Rank,Percentage,7,12,-5,False
+Whitney Leavitt,34,11,Rank,Percentage,7,6,1,False
+Jordan Chiles,34,10,Rank,Percentage,6,2,4,False
+Andy Richter,34,9,Rank,Percentage,10,11,-1,False
+Jen Affleck,34,9,Rank,Percentage,3,10,-7,False
+Whitney Leavitt,34,9,Rank,Percentage,3,1,2,True
+Danielle Fishel,34,7,Rank,Percentage,4,7,-3,False
+Elaine Hendrix,34,7,Rank,Percentage,4,5,-1,False
+Jordan Chiles,34,6,Rank,Percentage,2,4,-2,False
+Andy Richter,34,10,Rank,Percentage,8,10,-2,False
+Hilaria Baldwin,34,6,Rank,Percentage,11,11,0,False
+Scott Hoying,34,6,Rank,Percentage,8,9,-1,False
+Whitney Leavitt,34,9,Rank,Percentage,4,2,2,False
+Jordan Chiles,34,8,Rank,Percentage,5,2,3,False
+Andy Richter,34,9,Rank,Percentage,8,9,-1,False
+Whitney Leavitt,34,6,Rank,Percentage,1,1,0,False
+Elaine Hendrix,34,6,Rank,Percentage,7,7,0,False
+Andy Richter,34,8,Rank,Percentage,7,8,-1,False
+Alix Earle,34,7,Rank,Percentage,2,1,1,True
+Whitney Leavitt,34,5,Rank,Percentage,2,2,0,False
+Jordan Chiles,34,5,Rank,Percentage,6,7,-1,False
+Andy Richter,34,7,Rank,Percentage,6,4,2,False
+Whitney Leavitt,34,5,Rank,Percentage,1,6,-5,True
+Elaine Hendrix,34,5,Rank,Percentage,3,6,-3,False
+Whitney Leavitt,34,5,Rank,Percentage,3,3,0,False
+Dylan Efron,34,4,Rank,Percentage,2,2,0,False
+Robert Irwin,34,4,Rank,Percentage,2,5,-3,False
+Whitney Leavitt,34,4,Rank,Percentage,5,6,-1,False
+Dylan Efron,34,5,Rank,Percentage,3,1,2,True

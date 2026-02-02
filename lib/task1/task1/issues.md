@@ -1,0 +1,29 @@
+# 预处理数据与模型逻辑检查
+
+- season=1 week=6: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=2 week=8: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=3 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=4 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=5 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=6 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=7 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=9 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=10 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=11 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=12 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=13 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=14 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=15 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=16 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=18 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=20 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=22 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=24 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=25 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=26 week=4: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=27 week=9: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=30 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=31 week=10: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- season=33 week=9: E_w 覆盖全部 active（无幸存者），疑似决赛/赛季结束周；缺少 P_{i,s}，已跳过。
+- 存在多淘汰周（double elimination 等）：共 40 个(season,week)；已按文档 Multi 约束处理（淘汰集合严格位于全场底部）。
+- 提示：预处理数据未包含赛季最终名次 P_{i,s}，因此无法对 elim_cnt=0（决赛/零淘汰周）施加顺序统计量约束；这些周次已被跳过。

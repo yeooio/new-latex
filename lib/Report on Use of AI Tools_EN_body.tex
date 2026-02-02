@@ -1,0 +1,101 @@
+\hypertarget{report-on-use-of-ai-tools}{%
+\section{Report on Use of AI Tools}\label{report-on-use-of-ai-tools}}
+
+\hypertarget{compliance-statement}{%
+\subsection{0. Compliance Statement}\label{compliance-statement}}
+
+In this modeling contest, we complied with COMAP's policy on the use of AI tools and fully disclosed how such tools were used. All AI-generated content was reviewed, corrected, and, where necessary, rewritten by team members. The team assumes full responsibility for the accuracy, originality, and academic integrity of the final submission.
+
+\hypertarget{overview-of-ai-tool-use}{%
+\subsection{1. Overview of AI Tool Use}\label{overview-of-ai-tool-use}}
+
+We used AI tools in this contest primarily for English language polishing, assistance with plotting and presentation optimization, translation support from Chinese materials to the English report, and web scraping/organizing publicly available information during the data-collection stage to improve efficiency. We treated AI as a productivity aid rather than a source of conclusions: all key modeling assumptions, model selection, parameter settings, code implementation, result interpretation, and final conclusions were completed independently by the team and reviewed item by item. We also performed manual proofreading and consistency checks on any AI-generated or AI-rewritten text to ensure accurate wording and consistent terminology; all data and citations were verified against original sources.
+
+\hypertarget{list-of-ai-tools}{%
+\subsection{2. List of AI Tools}\label{list-of-ai-tools}}
+
+\begin{longtable}[]{@{}llllll@{}}
+\toprule
+No. & Tool/Platform & Provider & Date & Access Method & Purpose \\
+\midrule
+\endhead
+1 & ChatGPT & OpenAI & 2026-01-31 & Web & Language polishing \\
+2 & Gemini & Google & 2026-01-31 & VS Code extension & Plotting assistance \\
+3 & Youdao Translate & fanyi.youdao & 2026-01-30 & Web & Chinese--English translation \\
+\bottomrule
+\end{longtable}
+
+\hypertarget{detailed-use-records-grouped-by-tool-key-queryoutput-recommended}{%
+\subsection{3. Detailed Use Records (Grouped by Tool; Key Query/Output Recommended)}\label{detailed-use-records-grouped-by-tool-key-queryoutput-recommended}}
+
+\hypertarget{youdao-fanyi-youdao-translate-version-11.2.14.0}{%
+\subsubsection{3.1 Youdao Fanyi (Youdao Translate, version 11.2.14.0)}\label{youdao-fanyi-youdao-translate-version-11.2.14.0}}
+
+\begin{itemize}
+\item
+  Uploaded the full English problem statement and translated it into Chinese.
+\item
+  Uploaded the full paper written in Chinese and translated it into English.
+\end{itemize}
+
+\hypertarget{gemini-version-2025-11-18-gemini-3-pro}{%
+\subsubsection{3.2 Gemini (version 2025-11-18, Gemini 3 Pro)}\label{gemini-version-2025-11-18-gemini-3-pro}}
+
+\begin{itemize}
+\item
+  Query：
+
+  Please read the row for Age from robustness\_sensitivity\_summary.csv, draw a forest plot with fully English labels, and save it as a PDF to the task3\textbackslash task3 figure directory. The plot should display coefficient estimates under four scenarios---Main Model, Threshold=5, Lower\_Bound, and Upper\_Bound---using Main as the baseline. Be sure to clearly annotate the 0.61\% change rate between Main and Threshold=5, and ensure that labels do not overlap, so that the figure visually demonstrates that the age-related conclusion is not sensitive (i.e., is robust) to the partner-threshold setting or to Task 1 measurement error.
+\item
+  Output：
+\end{itemize}
+
+\begin{quote}
+I have generated the figure that meets the requirements of Figure T3-3; the file is saved under task3.
+\end{quote}
+
+1. Data extraction: ◦ Main Model: -0.024385 ◦ Threshold=5: -0.024237
+
+◦ Lower Bound: -0.018320 ◦ Upper Bound: -0.026262
+
+\begin{quote}
+2. Robustness check: Whether raising the screening threshold (Threshold=5) or using Task 1 measurement-error bounds (Lower/Upper Bound) as inputs, the "Age" coefficient remains stably in the negative range around -0.02, with only minor deviations.
+
+3. Change rate: The plot labels the change rate between Main and Threshold=5 as 0.61\%. This very small change provides strong evidence that the conclusion is insensitive to parameter settings.
+
+This PDF figure uses an academic-style forest plot with full English labels and a clean, non-overlapping layout, making it suitable for presenting model robustness in the paper.
+\end{quote}
+
+\hypertarget{chatgpt-version-2025-12-11-chatgpt-5.2}{%
+\subsubsection{3.3 ChatGPT (version 2025-12-11, ChatGPT 5.2)}\label{chatgpt-version-2025-12-11-chatgpt-5.2}}
+
+\begin{itemize}
+\item
+  Query：
+
+  The above is the complete content of Task 1. Please read the full narrative and content, and then rewrite and optimize it according to the following requirements: (1) Restructure the heading hierarchy so that the subheadings shown in the table of contents are limited to 2--4 items and no more than 4 levels; within the text, keep the internal hierarchy clear by using lower-level headings that do not appear in the TOC if needed. (2) Optimize according to MCM/ICM standards to make the writing more concise and compressed. (3) Rewrite strictly based on the original content and details, without omitting any key model-related content. (4) Keep the language in MCM style: strong logic and strong process, but concise; written from a modeling narrative perspective rather than a user-manual perspective.
+\item
+  Output：
+\end{itemize}
+
+\begin{quote}
+I have reviewed the Task 1 narrative and all key details (data definitions, variable definitions, modeling assumptions, modeling workflow, parameter/threshold settings, output metrics, result interpretation, and limitations), and cross-checked paragraph by paragraph to confirm that the rewrite does not omit any key model-related information.
+
+• I have rewritten the overall heading structure: the visible section headings in the table of contents are limited to 2--4 items (and each has ≤4 subheadings). Additional hierarchy is conveyed using in-text (non-TOC) minor headings/bold phrases, so the reader can follow a single main thread of "Problem → Method → Validation → Conclusions".
+
+• I have compressed the content in an MCM-style narrative: removed repetitive explanations, merged overlapping paragraphs, reframed "background descriptions" as "motivation + decisions", and replaced step-by-step instructions with a modeling-process narrative. The result is shorter and tighter while logically stronger (each paragraph includes at least two of the four elements: inputs, methods, outputs, and interpretation).
+
+• I rewrote the text to be "process-focused but concise": for each model module, one or two sentences explain "why we build it this way → how we build it → what we obtain → how we validate/compare". All key terminology and details from the original are retained (e.g., core metrics, confidence intervals/uncertainty handling, elimination-by-round/week-by-week handling, fitting/evaluation approach, meanings of result figures, and conclusion boundaries).
+
+• I will output a rewritten version of the Task 1 main text that can directly replace the original (same file and paragraph order, or a side-by-side comparison), and append a "no-omission checklist" at the end that maps every modeling point in the original to its corresponding location in the revised draft for quick verification.
+\end{quote}
+
+\hypertarget{citations-and-references}{%
+\subsection{4. Citations and References}\label{citations-and-references}}
+
+In the main report, we marked all AI-assisted content using inline citations (e.g., noting "(AI tool: \ldots)" at the end of relevant paragraphs, or using a consistent team format). We also listed every AI tool/platform used in the reference list, including the corresponding version information or access dates. In addition, all references were manually retrieved and verified by team members to ensure they are genuine and traceable; we do not use any AI-generated citations that have not been manually verified.
+
+\hypertarget{validity-and-responsibility-boundaries}{%
+\subsection{5. Validity and Responsibility Boundaries}\label{validity-and-responsibility-boundaries}}
+
+Model selection, parameter settings, computational implementation, result interpretation, and final conclusions were completed independently by the team, and we take full responsibility for their accuracy and academic integrity. AI outputs were used only as suggestions or language-level assistance, not as unverified factual sources. Any key conclusion was adopted only after manual verification against the original data and computed results.
