@@ -26,8 +26,9 @@
 \contentsline {subsection}{\numberline {6.1}Weekly-Slice Framework on a Unified Share Scale}{17}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Robust Scoring Rule: Adaptive Fusion with a Bottom-2 Safety Valve}{18}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Robust Rule Selection: Three-Scenario Objectives, Pareto Front, and Knee Point}{19}{subsection.6.3}%
-\contentsline {section}{\numberline {7}Model Summary}{22}{section.7}%
-\contentsline {section}{\numberline {8}References}{24}{section.8}%
-\contentsline {section}{Report on the Use of AI Tools}{25}{section*.68}%
-\contentsline {paragraph}{Representative output (summary).}{27}{section*.77}%
-\contentsline {paragraph}{Representative output (summary).}{27}{section*.80}%
+\contentsline {section}{Memo: Recommendation for DWTS Vote-Combination Rule}{22}{section*.65}%
+\contentsline {section}{\numberline {7}Model Summary}{23}{section.7}%
+\contentsline {section}{\numberline {8}References}{25}{section.8}%
+\contentsline {section}{Report on the Use of AI Tools}{26}{section*.73}%
+\contentsline {paragraph}{Representative output (summary).}{28}{section*.82}%
+\contentsline {paragraph}{Representative output (summary).}{28}{section*.85}%

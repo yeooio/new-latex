@@ -3,6 +3,9 @@
 % =========================
 
 \section{Task 4: Robust Rule Design Under Vote Uncertainty}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\theHequation}{T4.\arabic{equation}}
 \label{sec:task4}
 
 \subsection{Weekly-Slice Framework on a Unified Share Scale}
@@ -50,11 +53,10 @@ We introduce no additional stochastic assumptions. Weekly confidence $c_{s,w}$ i
 The valve targets one extreme failure mode: a historically strong performer falls into Bottom-2 under noisy votes. It is designed to be trigger-based, low-frequency, and minimally invasive: it only swaps the two Bottom-2 positions, leaving all other ranks unchanged.
 
 Given $(\alpha_{s,w},q)$, define the Bottom-2 set as the two contestants with the \emph{lowest} fused scores:
-\[
-    B^{(q)}_{s,w}=\text{Bottom-2 of }\{\mathrm{Score}^{(q)}_{i,s,w}\}_{i\in \mathcal{A}_{s,w}},
-    \qquad
-    \mathcal{S}^{(q)}_{s,w}=\mathcal{A}_{s,w}\setminus B^{(q)}_{s,w}.
-\]
+\begin{align}
+    B^{(q)}_{s,w} &= \text{Bottom-2 of }\{\mathrm{Score}^{(q)}_{i,s,w}\}_{i\in \mathcal{A}_{s,w}},\\
+    \mathcal{S}^{(q)}_{s,w} &= \mathcal{A}_{s,w}\setminus B^{(q)}_{s,w}.
+\end{align}
 Using only information up to week $w$, we quantify ``historical strength'' by the cumulative moving average (CMA) of judge shares:
 \begin{equation}
     CMA_{i,s,w}=\frac{1}{w}\sum_{\tau=1}^{w}S_{J,i,s,\tau}.
@@ -100,11 +102,11 @@ Here $\tau$ controls how strongly we penalize scenario-to-scenario spread (large
 
 \subsubsection*{Search, Pareto filtering, and knee recommendation}
 We search a reproducible grid:
-\[
+\begin{equation}
     \alpha_0\in[0,1]\ (\Delta=0.01),\qquad
     \gamma\in\{0,0.05,0.10,\ldots,0.30\},\qquad
     I\in\{0,1\}.
-\]
+\end{equation}
 For each $\theta$, compute $(\tilde J_1(\theta),\tilde J_2(\theta))$, extract Pareto-nondominated rules, and select a knee point using the Kneedle algorithm\cite{satopaa2011}.
 
 \begin{figure}[htbp]
@@ -117,14 +119,14 @@ For each $\theta$, compute $(\tilde J_1(\theta),\tilde J_2(\theta))$, extract Pa
 
 \subsubsection*{Recommended rule and compact baseline comparison}
 With $\tau=0.5$ and $\lambda=1.0$, the knee-point rule is
-\[
+\begin{equation}
     \boxed{\ \alpha_0=0.35,\ \gamma=0.05,\ I=1\ }.
-\]
+\end{equation}
 Its robust summary (mean, range, and robust aggregate) is
-\[
-    (J_1^{\text{mean}},J_1^{\text{range}},\tilde J_1)=(13900.88,\,25708.75,\,26755.25),\qquad
-    (J_2^{\text{mean}},J_2^{\text{range}},\tilde J_2)=(68.31,\,116.22,\,126.42),
-\]
+\begin{align}
+    (J_1^{\text{mean}},J_1^{\text{range}},\tilde J_1) &= (13900.88,\,25708.75,\,26755.25),\\
+    (J_2^{\text{mean}},J_2^{\text{range}},\tilde J_2) &= (68.31,\,116.22,\,126.42),
+\end{align}
 where $J_k^{\text{mean}}=\frac{1}{3}\sum_q J_k^{(q)}$ and $J_k^{\text{range}}=\max_q J_k^{(q)}-\min_q J_k^{(q)}$.
 
 \begin{longtable}{lccccc}
@@ -155,13 +157,13 @@ Fixed-weight baseline                          & 0.40          & 0.00          &
 
 \subsubsection*{Audit checks under the recommended rule}
 The adaptive response remains intentionally mild:
-\[
+\begin{equation}
     \alpha_{s,w}\in[0.35,\,0.40],\qquad \mathbb{E}[\alpha_{s,w}]=0.3796.
-\]
+\end{equation}
 The safety valve is genuinely low-frequency, triggering once over $261$ valid weekly slices:
-\[
+\begin{equation}
     L_{\mathrm{int}}=\frac{1}{261}=0.38\%.
-\]
+\end{equation}
 Figure~\ref{fig:t4_trigger} summarizes trigger incidence (by season) alongside the maximum observed risk level relative to $Z_{th}$.
 
 \begin{figure}[htbp]

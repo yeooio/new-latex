@@ -1,4 +1,7 @@
 \section{Preparation for Modeling}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\theHequation}{P.\arabic{equation}}
 
 This section consolidates model assumptions, notation conventions, and data preprocessing into a single preparatory chapter. Together, they establish a reproducible, identifiable, and analytically unified foundation for subsequent modeling and counterfactual analysis.
 
@@ -6,7 +9,7 @@ We comply with the COMAP contest AI policy for tool use and disclosure\cite{coma
 
 \subsection{Model Assumptions}
 
-To ensure identifiability of the vote inversion, logical validity of counterfactual comparisons, and consistency across seasons, we impose the following core assumptions:
+
 
 \noindent\textbf{1. Independence Assumption:} Each contestant's performance in a season is treated as a statistically independent event, ignoring any cross-season popularity accumulation from returning appearances.
 
@@ -69,9 +72,9 @@ $R^J, R^V, R^F$ & Ranks induced by judges, fans, and the final aggregation rule 
 \subsection*{Constructing a Unified Contestant Index}
 
 To track contestants across seasons and weeks while ensuring full reproducibility, each contestant is assigned a unique identifier stored as \texttt{contestant\_id}:
-\[
-    S\{\text{season}\}\_R\{\text{row}\}.
-\]
+\begin{equation}
+    \texttt{contestant\_id}=S\{\text{season}\}\_R\{\text{row}\}.
+\end{equation}
 Here, \texttt{season} corresponds to the \texttt{season} column in the raw dataset, and \texttt{row} denotes the contestant’s row index within that season’s original table (0-based). This identifier serves as the primary key throughout the paper. Different identifiers may still correspond to the same individual due to stage-name changes or returning appearances; cross-season identity linkage is intentionally not modeled.
 
 \subsection*{Structural Missingness and Zero Values}
@@ -98,18 +101,18 @@ Let $A_w$ denote the set of active contestants in week $w$, and let $\mathrm{Jud
 
 \begin{enumerate}
     \item \textbf{Within-week judge rank}
-          \[
+          \begin{equation}
               \mathrm{JudgeRank}_{i,w}
               = \mathrm{rank}\!\left(-\mathrm{JudgeSum}_{i,w}\right),
-              \quad i \in A_w,
-          \]
+              \quad i \in A_w.
+          \end{equation}
           where dense ranking is used and ties receive the same rank.
 
     \item \textbf{Within-week judge percent}
-          \[
+          \begin{equation}
               \mathrm{JudgePercent}_{i,w}
               = \frac{\mathrm{JudgeSum}_{i,w}}{\sum_{k \in A_w} \mathrm{JudgeSum}_{k,w}}.
-          \]
+          \end{equation}
 \end{enumerate}
 
 These standardized measures allow reconstruction of both historical aggregation rules under a single preprocessing pipeline and provide consistent inputs for subsequent modeling, mechanism comparison, and robustness analysis.

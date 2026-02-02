@@ -3,6 +3,9 @@
 % =========================
 
 \section{Task 2: Auditing Vote-Combination Rules and Competition Design}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\theHequation}{T2.\arabic{equation}}
 \label{sec:task2}
 
 \subsection{Weekly Counterfactual Audit Setup (No Season Roll-Forward)}
@@ -19,36 +22,36 @@ Let $N_{s,w}=|\mathcal{A}_{s,w}|$. For each $i\in\mathcal{A}_{s,w}$, let $S_{J,i
 Let $\alpha\in[0,1]$ be the judges' weight. We audit two mechanisms $M\in\{\mathrm{Perc},\mathrm{Rank}\}$.
 
 \paragraph{Percentage (share fusion).}
-\[
+\begin{equation}
 T^{\mathrm{Perc}}_{i,s,w}=\alpha\,S_{J,i,s,w}+(1-\alpha)\,\hat V_{i,s,w}.
-\]
+\end{equation}
 
 \paragraph{Rank (weighted Borda).}
-\[
-R^J_{i,s,w}=\operatorname{rank}_{\downarrow}\!\big(S_{J,i,s,w}\big),\qquad
-R^V_{i,s,w}=\operatorname{rank}_{\downarrow}\!\big(\hat V_{i,s,w}\big),
-\]
+\begin{align}
+R^J_{i,s,w} &= \operatorname{rank}_{\downarrow}\!\big(S_{J,i,s,w}\big),\\
+R^V_{i,s,w} &= \operatorname{rank}_{\downarrow}\!\big(\hat V_{i,s,w}\big),
+\end{align}
 map rank $r$ to Borda points\cite{borda1781} $P(r)=N_{s,w}-r+1$, then
-\[
+\begin{equation}
 T^{\mathrm{Rank}}_{i,s,w}=\alpha\,P\!\big(R^J_{i,s,w}\big)+(1-\alpha)\,P\!\big(R^V_{i,s,w}\big).
-\]
+\end{equation}
 
 The weekly final ordering under mechanism $M$ is
-\[
+\begin{equation}
 R^{M}_{Final,i,s,w}=\operatorname{rank}_{\downarrow}\!\big(T^{M}_{i,s,w}\big).
-\]
+\end{equation}
 
 \subsubsection*{Bias audit: alignment with judges vs.\ fans}
 Within each week $(s,w)$ we compute Spearman rank correlations\cite{spearman1904,kendall1948} between the final ordering and each side:
-\[
-\rho^{(s,w)}_{fan}=\rho\!\left(\mathbf{R}^{M}_{Final,s,w},\mathbf{R}^{V}_{s,w}\right),\qquad
-\rho^{(s,w)}_{judge}=\rho\!\left(\mathbf{R}^{M}_{Final,s,w},\mathbf{R}^{J}_{s,w}\right),
-\]
+\begin{align}
+\rho^{(s,w)}_{fan} &= \rho\!\left(\mathbf{R}^{M}_{Final,s,w},\mathbf{R}^{V}_{s,w}\right),\\
+\rho^{(s,w)}_{judge} &= \rho\!\left(\mathbf{R}^{M}_{Final,s,w},\mathbf{R}^{J}_{s,w}\right),
+\end{align}
 then aggregate within season by weekly means:
-\[
-\overline{\rho}^{(s)}_{fan}=\mathbb{E}_{w}\!\left[\rho^{(s,w)}_{fan}\right],\qquad
-\overline{\rho}^{(s)}_{judge}=\mathbb{E}_{w}\!\left[\rho^{(s,w)}_{judge}\right].
-\]
+\begin{align}
+\overline{\rho}^{(s)}_{fan} &= \mathbb{E}_{w}\!\left[\rho^{(s,w)}_{fan}\right],\\
+\overline{\rho}^{(s)}_{judge} &= \mathbb{E}_{w}\!\left[\rho^{(s,w)}_{judge}\right].
+\end{align}
 As a secondary descriptor we report $\Psi^{(s)}=\overline{\rho}^{(s)}_{fan}/\overline{\rho}^{(s)}_{judge}$, but interpret $\big(\overline{\rho}^{(s)}_{fan},\overline{\rho}^{(s)}_{judge}\big)$ as primary since the ratio can be unstable when the denominator is small or changes sign.
 
 \paragraph{Baseline at $\alpha=0.5$ (34 seasons).}
@@ -87,13 +90,13 @@ Rank markedly increases fan alignment (median $\overline{\rho}^{(s)}_{fan}\appro
 
 \subsubsection*{Controversy stress test: high-disagreement weeks}
 To isolate judge--fan conflict, define within-week disagreement magnitude
-\[
+\begin{equation}
 D_{i,s,w}=\big|R^J_{i,s,w}-R^V_{i,s,w}\big|.
-\]
+\end{equation}
 We label a record \textbf{high-controversy} if $D_{i,s,w} > 0.5\,N_{s,w}$. For each such record, mechanism-switch displacement is
-\[
-\Delta R = R_{factual}-R_{counterfactual},
-\]
+\begin{equation}
+\Delta R = R_{factual}-R_{counterfactual}.
+\end{equation}
 and \texttt{Outcome\_Flipped=True} if the weekly winner (rank 1) changes after switching mechanisms.
 
 Across 34 seasons, we identify \textbf{834} high-controversy records (590 in Percentage-era weeks; 244 in Rank-era weeks). The winner flips in \textbf{20.7\%} of cases (173/834). Displacement spans \textbf{[-9, 11]} with median $0$ and IQR \textbf{[-1, 2]}; flips concentrate in the tail of larger $|\Delta R|$, i.e., mechanism choice becomes outcome-critical precisely in high-conflict weeks.
@@ -131,16 +134,16 @@ We model the Bottom-2 modification as a weekly \emph{logic gate} applied after a
 \begin{enumerate}
 \item Identify the two lowest combined-score contestants as $E_{s,w}$ (Bottom-2).
 \item Eliminate the one with the lower judges share within $E_{s,w}$:
-\[
+\begin{equation}
 \mathrm{Eliminated}_{s,w}=\arg\min_{i\in E_{s,w}} S_{J,i,s,w}.
-\]
+\end{equation}
 \end{enumerate}
 If this differs from automatic elimination of the single lowest combined-score contestant, set \texttt{Rescue\_Action=True}.
 
 Across \textbf{261} evaluated weeks, \texttt{Rescue\_Action=True} occurs \textbf{75} times:
-\[
+\begin{equation}
 R_{rescue}=\frac{75}{261}\approx 28.7\%.
-\]
+\end{equation}
 Treating season $\ge 28$ as a plausible adoption window, the correction rate is \textbf{32.1\%} in late seasons (18/56) versus \textbf{27.8\%} in early seasons (57/205), implying Bottom-2 functions as a frequent, explicit intervention in crowded-bottom weeks.
 
 \begin{figure}[htbp]
@@ -156,9 +159,9 @@ Treating season $\ge 28$ as a plausible adoption window, the correction rate is 
 
 \subsubsection*{Multi-objective design search}
 We parameterize a competition design by
-\[
-\theta=(\alpha,\; M,\; I),
-\]
+\begin{equation}
+\theta=(\alpha,\; M,\; I).
+\end{equation}
 where $\alpha$ is judges weight, $M\in\{\mathrm{Perc},\mathrm{Rank}\}$ is the aggregation rule, and $I\in\{0,1\}$ toggles Bottom-2. Over all weekly cross-sections, we balance:
 \begin{align}
   f_1(\theta) & = \sum_{s,w}\sum_{i\in\mathcal{A}_{s,w}} \big|R^{M}_{Final,i,s,w}-R^J_{i,s,w}\big|
@@ -169,11 +172,10 @@ where $\alpha$ is judges weight, $M\in\{\mathrm{Perc},\mathrm{Rank}\}$ is the ag
 Here $\mathbf{R}^{M}_{Final}$ and $\mathbf{R}^{V}$ are formed by concatenating weekly cross-sections (with consistent within-week rank direction). We apply NSGA-II\cite{deb2002} to approximate the Pareto front.
 
 We obtain \textbf{30} non-dominated solutions (25 Percentage; 5 Rank), with Bottom-2 enabled in only \textbf{2} solutions, suggesting limited Pareto value for frequent intervention. A curvature knee-point\cite{satopaa2011} yields the recommended compromise:
-\[
-M=\mathrm{Percentage},\quad \alpha=0.4018,\quad I=\mathrm{False},
-\qquad
-f_1=4587,\;\; f_2=0.6721.
-\]
+\begin{align}
+M &= \mathrm{Percentage},\quad \alpha=0.4018,\quad I=\mathrm{False},\\
+f_1 &= 4587,\;\; f_2=0.6721.
+\end{align}
 
 \begin{figure}[htbp]
   \centering

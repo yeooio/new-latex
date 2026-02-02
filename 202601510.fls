@@ -2,7 +2,7 @@ PWD C:/Users/14680/Desktop/MS_tex-main
 INPUT d:/latex/texlive/2025/texmf.cnf
 INPUT d:/latex/texlive/2025/texmf-dist/web2c/texmf.cnf
 INPUT d:/latex/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT 202601510.tex
+INPUT c:/Users/14680/Desktop/MS_tex-main/202601510.tex
 OUTPUT 202601510.log
 INPUT d:/latex/texlive/2025/texmf-dist/tex/latex/base/article.cls
 INPUT d:/latex/texlive/2025/texmf-dist/tex/latex/base/article.cls
@@ -331,6 +331,8 @@ INPUT d:/latex/texlive/2025/texmf-dist/tex/latex/newtx/ot1ntxtt.fd
 INPUT d:/latex/texlive/2025/texmf-dist/tex/latex/newtx/ot1ntxtt.fd
 INPUT d:/latex/texlive/2025/texmf-dist/tex/latex/newtx/ot1ntxtt.fd
 INPUT d:/latex/texlive/2025/texmf-dist/fonts/tfm/public/txfonts/txtt.tfm
+INPUT d:/latex/texlive/2025/texmf-dist/fonts/tfm/public/txfonts/txtt.tfm
+INPUT d:/latex/texlive/2025/texmf-dist/fonts/tfm/public/txfonts/txtt.tfm
 INPUT d:/latex/texlive/2025/texmf-dist/fonts/vf/public/newtx/ntxsy.vf
 INPUT d:/latex/texlive/2025/texmf-dist/fonts/tfm/public/newtx/txsys.tfm
 INPUT d:/latex/texlive/2025/texmf-dist/fonts/tfm/public/newtx/txex-bar.tfm
@@ -415,6 +417,9 @@ INPUT ./figures/task4/figure4-3_trigger_rate.pdf
 INPUT ./figures/task4/figure4-3_trigger_rate.pdf
 INPUT ./figures/task4/figure4-3_trigger_rate.pdf
 INPUT ./figures/task4/figure4-3_trigger_rate.pdf
+INPUT ./body_en/11Memo.tex
+INPUT ./body_en/11Memo.tex
+INPUT body_en/11Memo.tex
 INPUT ./body_en/9Model_summary.tex
 INPUT ./body_en/9Model_summary.tex
 INPUT body_en/9Model_summary.tex

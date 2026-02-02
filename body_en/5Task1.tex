@@ -3,6 +3,9 @@
 % =========================
 
 \section{Task 1: Recovering the Fan-Vote Distribution}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\theHequation}{T1.\arabic{equation}}
 \label{sec:task1}
 
 \subsection{Weekly slice construction and observable inputs}
@@ -16,15 +19,16 @@ $
 S^{raw}_{i,s,w}
 $
 and the active set
-\[
-\mathcal{A}_{s,w}=\{\, i \mid S^{raw}_{i,s,w}>0 \,\},\qquad N_{s,w}=|\mathcal{A}_{s,w}|.
-\]
+\begin{align}
+\mathcal{A}_{s,w} &= \{\, i \mid S^{raw}_{i,s,w}>0 \,\},\\
+N_{s,w} &= |\mathcal{A}_{s,w}|.
+\end{align}
 To reflect the prompt-described rule change, we encode judges by season:
 \begin{itemize}
   \item \textbf{Percent scheme (Season 3--27):} within-week normalized judge share
-  \[
+  \begin{equation}
   S_{J,i,s,w}=\frac{S^{raw}_{i,s,w}}{\sum_{j\in\mathcal{A}_{s,w}} S^{raw}_{j,s,w}}.
-  \]
+  \end{equation}
   \item \textbf{Rank scheme (Season 1--2 and Season 28+):} within-week \emph{Dense Rank} (descending) $R^J_{i,s,w}$, where $1$ is best and ties share the same rank.
 \end{itemize}
 
@@ -43,10 +47,10 @@ We run GLBI independently for each $(s,w)$. The core idea is to sample fan vote 
 
 \subsubsection*{Step A: sample fan vote shares on the simplex}
 For the active contestants in $(s,w)$, draw $N$ i.i.d.\ vote-share vectors:
-\[
-(V_{i,s,w})_{i\in\mathcal{A}_{s,w}} \sim \mathrm{Dirichlet}(\mathbf{1}),
-\qquad N=100{,}000 \text{ per week}.
-\]
+\begin{align}
+(V_{i,s,w})_{i\in\mathcal{A}_{s,w}} &\sim \mathrm{Dirichlet}(\mathbf{1}),\\
+N &= 100{,}000 \text{ per week}.
+\end{align}
 This is uniform over the simplex and requires no tuning priors.
 
 Equivalently, $\mathrm{Dirichlet}(\mathbf{1})$ acts as an uninformative prior and avoids biasing the inversion toward either concentrated or diffuse vote patterns.
@@ -54,15 +58,15 @@ Equivalently, $\mathrm{Dirichlet}(\mathbf{1})$ acts as an uninformative prior an
 \subsubsection*{Step B: fuse judges and fans under the season rule}
 \begin{itemize}
   \item \textbf{Percent scheme:} combined score
-  \[
-  T_{i,s,w}=S_{J,i,s,w}+V_{i,s,w},
-  \qquad \text{eliminate the \emph{lowest} } T_{i,s,w}.
-  \]
+  \begin{align}
+  T_{i,s,w} &= S_{J,i,s,w}+V_{i,s,w},\\
+  \text{eliminate the \emph{lowest} } &T_{i,s,w}.
+  \end{align}
   \item \textbf{Rank scheme:} convert $V$ to Dense Rank $R^V_{i,s,w}$ (descending, $1$ best), then
-  \[
-  T_{i,s,w}=R^J_{i,s,w}+R^V_{i,s,w},
-  \qquad \text{eliminate the \emph{highest} } T_{i,s,w}.
-  \]
+  \begin{align}
+  T_{i,s,w} &= R^J_{i,s,w}+R^V_{i,s,w},\\
+  \text{eliminate the \emph{highest} } &T_{i,s,w}.
+  \end{align}
 \end{itemize}
 
 \subsubsection*{Step C: mechanism-aligned logic filtering}
@@ -77,10 +81,10 @@ Let $\Omega_{s,w}$ denote the retained feasible sample set.
 
 \subsubsection*{Step D: fan-vote estimates and uncertainty intervals}
 For each contestant-week, report the posterior mean over feasible samples and a central quantile interval:
-\[
-\hat V_{i,s,w}=\mathbb{E}\!\left[V_{i,s,w}\mid \Omega_{s,w}\right],\qquad
-[V^L_{i,s,w},V^U_{i,s,w}]=\mathrm{Quantile\ Interval}\!\left(V_{i,s,w}\mid \Omega_{s,w}\right).
-\]
+\begin{align}
+\hat V_{i,s,w} &= \mathbb{E}\!\left[V_{i,s,w}\mid \Omega_{s,w}\right],\\
+[V^L_{i,s,w},V^U_{i,s,w}] &= \mathrm{Quantile\ Interval}\!\left(V_{i,s,w}\mid \Omega_{s,w}\right).
+\end{align}
 These weekly outputs feed Task~2 (counterfactual weekly audits) and are aggregated to season scale for Task~3.
 
 \subsection{Diagnostics, Uncertainty, and Sensitivity (Deliverables)}
@@ -109,9 +113,9 @@ Applying GLBI to Seasons 1--34 yields 261 valid weekly slices and 2251 contestan
 
 \subsubsection*{Consistency: feasible-set fraction}
 We quantify whether the observed outcome is explainable under the encoded rule via
-\[
+\begin{equation}
 K_{s,w}=\frac{|\Omega_{s,w}|}{N}.
-\]
+\end{equation}
 All retained slices satisfy $K_{s,w}>0$. Empirically, $K_{s,w}$ varies widely (mean 0.216, median 0.202; min 0.001, max 0.717). Weeks with $K_{s,w}<0.05$ and $K_{s,w}<0.10$ account for 6.90\% and 18.01\%, respectively.
 
 \begin{figure}[htbp]
@@ -123,14 +127,14 @@ All retained slices satisfy $K_{s,w}>0$. Empirically, $K_{s,w}$ varies widely (m
 
 \subsubsection*{Certainty: interval contraction and identifiability}
 Feasibility does not imply identifiability. We measure concentration of admissible vote shares by
-\[
-C_{i,s,w}=\frac{1}{\mathrm{IQR}(V_{i,s,w})},\qquad
-\mathrm{Avg\_Certainty}_{s,w}=\frac{1}{N_{s,w}} \sum_{i\in\mathcal{A}_{s,w}} C_{i,s,w},
-\]
+\begin{align}
+C_{i,s,w} &= \frac{1}{\mathrm{IQR}(V_{i,s,w})},\\
+\mathrm{Avg\_Certainty}_{s,w} &= \frac{1}{N_{s,w}} \sum_{i\in\mathcal{A}_{s,w}} C_{i,s,w},
+\end{align}
 and summarize interval width via
-\[
+\begin{equation}
 \overline{W}_{s,w}=\frac{1}{N_{s,w}} \sum_{i\in\mathcal{A}_{s,w}} (V^U_{i,s,w}-V^L_{i,s,w}).
-\]
+\end{equation}
 Across weeks, $\mathrm{Avg\_Certainty}_{s,w}$ is strongly (negatively) associated with $\overline{W}_{s,w}$; the median weekly average certainty is 12.15.
 
 \subsubsection*{How weekly structures affect tightness vs.\ identifiability}
